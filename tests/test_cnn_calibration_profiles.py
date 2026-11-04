@@ -10,29 +10,34 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CalibrationProfilesTest(unittest.TestCase):
+    def test_cnn_input_has_no_fixed_baseline(self):
+        # The Trigger Filter removes DC, so the CNN ingress applies gain only.
+        self.assertFalse((ROOT/'HDL/rtl/CNN_INPUT_OFFSET_PKG.vhd').exists())
+        for path in ['Bender.yml', 'HDL/rtl/CNN_INPUT_CALIBRATION_PKG.vhd',
+                     'scripts/build_native_reference.py', 'scripts/native_reference.cpp']:
+            with self.subTest(path=path):
+                self.assertNotRegex((ROOT/path).read_text(),
+                                    r'CNN_INPUT_OFFSET|input_offset|BASELINE_(UV|CODES)|'
+                                    r'calibration_baselines|cnn_input_baseline')
+
     @unittest.skipUnless(shutil.which('ghdl') and shutil.which('bender'), 'requires local HDL tools')
     def test_calibration_can_be_removed_or_replaced_by_editing_only_constants(self):
         sources = subprocess.check_output(['bender', 'script', 'flist', '-t', 'rtl'], cwd=ROOT, text=True).splitlines()
         hilo = next(Path(p) for p in sources if Path(p).name.lower() == 'pre_trigger_pkg.vhd')
         # Hand-worked native codes for raw samples 0, 64, 128 across channels.
         profiles = [
-            ([1_000_000]*4, [0]*4, [[0]*4, [32]*4, [64]*4]),
+            ([1_000_000]*4, [[0]*4, [32]*4, [64]*4]),
             ([2_000_000, 4_000_000, 6_000_000, 8_000_000],
-             [0, 12_500, -12_500, 25_000],
-             [[0, -128, 192, -511], [64, 0, 384, -256], [128, 128, 511, 0]]),
+             [[0, 0, 0, 0], [64, 128, 192, 256], [128, 256, 384, 511]]),
         ]
-        for gains, offsets, expected in profiles:
+        for gains, expected in profiles:
             with self.subTest(gains=gains), tempfile.TemporaryDirectory() as folder:
                 tmp = Path(folder)
                 rtl = ROOT/'HDL/rtl'
-                for filename, constant, values in [
-                    ('CNN_INPUT_GAIN_PKG.vhd', 'CNN_INPUT_GAIN_PPM', gains),
-                    ('CNN_INPUT_OFFSET_PKG.vhd', 'CNN_INPUT_OFFSET_UV', offsets),
-                ]:
-                    text = (rtl/filename).read_text()
-                    pattern = r'(constant\s+'+constant+r'\s*:.*?:=\s*\()(.*?)(\);)'
-                    entries = ', '.join(f'{ch} => {value}' for ch, value in enumerate(values))
-                    (tmp/filename).write_text(re.sub(pattern, lambda m: m[1]+entries+m[3], text, flags=re.S))
+                text = (rtl/'CNN_INPUT_GAIN_PKG.vhd').read_text()
+                pattern = r'(constant\s+CNN_INPUT_GAIN_PPM\s*:.*?:=\s*\()(.*?)(\);)'
+                entries = ', '.join(f'{ch} => {value}' for ch, value in enumerate(gains))
+                (tmp/'CNN_INPUT_GAIN_PKG.vhd').write_text(re.sub(pattern, lambda m: m[1]+entries+m[3], text, flags=re.S))
                 checks = []
                 for sample, row in enumerate(expected):
                     for ch, code in enumerate(row):
@@ -51,7 +56,7 @@ end loop; end loop;
 packed := pack_cnn_batch(adc);
 '''+ '\n'.join(checks)+'''\nstop; wait; end process; end;
 ''')
-                files = [hilo, tmp/'CNN_INPUT_GAIN_PKG.vhd', tmp/'CNN_INPUT_OFFSET_PKG.vhd',
+                files = [hilo, tmp/'CNN_INPUT_GAIN_PKG.vhd',
                          rtl/'CNN_INPUT_CALIBRATION_PKG.vhd', rtl/'AI_TRIGGER_PKG.vhd', tmp/'tb_profile.vhd']
                 for command in [['ghdl', '-a', '--std=08', *map(str, files)],
                                 ['ghdl', '-e', '--std=08', 'tb_profile'],

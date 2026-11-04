@@ -18,8 +18,8 @@ class NativeReferenceInputTest(unittest.TestCase):
     def test_normalized_inputs_are_encoded_before_the_fixed_gain(self):
         model = np.array([[0., 0., 0., 0.], [1., 1., 1., 1.], [-1., -1., -1., -1.]])
         raw = REFERENCE.normalized_to_adc(model)
-        # Worked inverse encodings include each channel's fractional baseline.
-        np.testing.assert_array_equal(raw, [[-2, 0, 6, 3], [12, 14, 20, 18], [-17, -14, -9, -12]])
+        # Worked inverse encodings: gain only, no fixed baseline.
+        np.testing.assert_array_equal(raw, [[0, 0, 0, 0], [14, 14, 14, 15], [-14, -14, -14, -15]])
 
     @unittest.skipUnless(os.environ.get('AI_NATIVE_REFERENCE'),
                          'Set AI_NATIVE_REFERENCE to a generated amphp reference bundle')
