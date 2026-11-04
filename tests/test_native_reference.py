@@ -19,7 +19,7 @@ class NativeReferenceInputTest(unittest.TestCase):
         model = np.array([[0., 0., 0., 0.], [1., 1., 1., 1.], [-1., -1., -1., -1.]])
         raw = REFERENCE.normalized_to_adc(model)
         # Worked inverse encodings: gain only, no fixed baseline.
-        np.testing.assert_array_equal(raw, [[0, 0, 0, 0], [14, 14, 14, 15], [-14, -14, -14, -15]])
+        np.testing.assert_array_equal(raw, [[0, 0, 0, 0], [13, 13, 13, 13], [-13, -13, -13, -13]])
 
     @unittest.skipUnless(os.environ.get('AI_NATIVE_REFERENCE'),
                          'Set AI_NATIVE_REFERENCE to a generated amphp reference bundle')

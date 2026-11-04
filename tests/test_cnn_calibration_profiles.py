@@ -20,6 +20,13 @@ class CalibrationProfilesTest(unittest.TestCase):
                                     r'CNN_INPUT_OFFSET|input_offset|BASELINE_(UV|CODES)|'
                                     r'calibration_baselines|cnn_input_baseline')
 
+    def test_cnn_input_gains_are_fitted_behind_the_trigger_filter(self):
+        # Board fit of 2026-10-16 behind the same filter (40 complete events).
+        source = (ROOT/'HDL/rtl/CNN_INPUT_GAIN_PKG.vhd').read_text()
+        block = re.search(r'CNN_INPUT_GAIN_PPM\s*:.*?:=\s*\((.*?)\);', source, re.S).group(1)
+        gains = [int(v.replace('_', '')) for _, v in re.findall(r'(\d+)\s*=>\s*([\d_]+)', block)]
+        self.assertEqual(gains, [4_837_986, 4_972_914, 4_869_568, 4_791_486])
+
     @unittest.skipUnless(shutil.which('ghdl') and shutil.which('bender'), 'requires local HDL tools')
     def test_calibration_can_be_removed_or_replaced_by_editing_only_constants(self):
         sources = subprocess.check_output(['bender', 'script', 'flist', '-t', 'rtl'], cwd=ROOT, text=True).splitlines()

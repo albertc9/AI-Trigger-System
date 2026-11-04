@@ -16,7 +16,7 @@ begin
         type expected_row_t is array (0 to 3) of integer;
         -- Worked physical-scale examples, independent of the RTL table.
         constant zero_expected : expected_row_t := (0, 0, 0, 0);
-        constant sample_expected : expected_row_t := (71, 72, 71, 70);
+        constant sample_expected : expected_row_t := (77, 80, 78, 77);
         variable expected : integer;
     begin
         for sample_idx in 0 to 3 loop
