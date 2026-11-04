@@ -15,8 +15,8 @@ begin
         variable packed : std_logic_vector(LANE_FIFO_WRITE_WIDTH - 1 downto 0);
         type expected_row_t is array (0 to 3) of integer;
         -- Worked physical-scale examples, independent of the RTL table.
-        constant zero_expected : expected_row_t := (5, 0, -13, -7);
-        constant sample_expected : expected_row_t := (76, 72, 58, 64);
+        constant zero_expected : expected_row_t := (0, 0, 0, 0);
+        constant sample_expected : expected_row_t := (71, 72, 71, 70);
         variable expected : integer;
     begin
         for sample_idx in 0 to 3 loop
@@ -47,7 +47,7 @@ begin
         end loop;
         assert pack_cnn_raw_batch(raw_batch) = packed
             report "continuous and gated CNN calibration differ" severity failure;
-        report "PASS channel-specific CNN gain/offset through both input packers";
+        report "PASS channel-specific CNN gain through both input packers";
         stop;
         wait;
     end process;

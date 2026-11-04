@@ -18,7 +18,6 @@ dependencies:
 
 sources:
   - HDL/rtl/CNN_INPUT_GAIN_PKG.vhd
-  - HDL/rtl/CNN_INPUT_OFFSET_PKG.vhd
   - HDL/rtl/CNN_INPUT_CALIBRATION_PKG.vhd
   - HDL/rtl/AI_TRIGGER_PKG.vhd
   - HDL/rtl/RESET_SYNC.vhd

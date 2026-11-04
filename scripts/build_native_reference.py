@@ -23,23 +23,19 @@ def calibration_values(filename, constant):
 
 
 GAIN_PPM = calibration_values('CNN_INPUT_GAIN_PKG.vhd', 'CNN_INPUT_GAIN_PPM')
-BASELINE_UV = calibration_values('CNN_INPUT_OFFSET_PKG.vhd', 'CNN_INPUT_OFFSET_UV')
-SCALE_SOURCE = (ROOT / 'HDL/rtl/CNN_INPUT_OFFSET_PKG.vhd').read_text()
-ADC_FULL_SCALE_UV_PP = int(re.search(r'CNN_ADC_FULL_SCALE_UV_PP\s*:.*?:=\s*([\d_]+)', SCALE_SOURCE).group(1).replace('_', ''))
 GAINS = GAIN_PPM / 1_000_000.0
-BASELINE_CODES = BASELINE_UV * 4096.0 / ADC_FULL_SCALE_UV_PP
 
 
 def normalized_to_adc(features):
-    """Encode normalized fixtures through the inverse four-channel calibration."""
+    """Encode normalized fixtures through the inverse four-channel gain."""
     values = np.asarray(features)
-    raw = np.rint(values.reshape(-1, 4) * 64 / GAINS + BASELINE_CODES)
+    raw = np.rint(values.reshape(-1, 4) * 64 / GAINS)
     return np.clip(raw, -2048, 2047).astype(np.int16).reshape(values.shape)
 
 
 def adc_to_normalized(raw):
     values = np.asarray(raw)
-    return ((values.reshape(-1, 4) - BASELINE_CODES) * GAINS / 64).reshape(values.shape)
+    return (values.reshape(-1, 4) * GAINS / 64).reshape(values.shape)
 
 
 def sha(path):
@@ -84,8 +80,7 @@ def main():
     shutil.copytree(firmware / 'weights', output / 'weights')
     harness = ROOT / 'scripts/native_reference.cpp'
     (output / 'calibration_reference.h').write_text(
-        'constexpr double calibration_gains[4] = {' + ','.join(format(v, '.17g') for v in GAINS) + '};\n' +
-        'constexpr double calibration_baselines[4] = {' + ','.join(format(v, '.17g') for v in BASELINE_CODES) + '};\n')
+        'constexpr double calibration_gains[4] = {' + ','.join(format(v, '.17g') for v in GAINS) + '};\n')
     command = ['g++', '-std=c++14', '-O2', '-Wno-unknown-pragmas',
                '-I'+str(output), '-I'+str(args.hls_include.resolve()), '-I'+str(firmware),
                str(firmware/'cnn_core.cpp'), str(harness), '-lgmp', '-o', str(output/'native_reference')]
@@ -99,7 +94,7 @@ def main():
     if len(words) != len(raw)*32 or len(scores) != len(raw):
         raise SystemExit('reference did not produce all windows')
     quantized = np.loadtxt(output/'adc_conversion.txt', dtype=np.int64)
-    proposed = np.clip(np.floor((np.arange(-2048, 2048)[None, :] - BASELINE_CODES[:, None]) * GAINS[:, None] / 2 + .5),
+    proposed = np.clip(np.floor(np.arange(-2048, 2048)[None, :] * GAINS[:, None] / 2 + .5),
                        -511, 511).astype(np.int64)
     if not np.array_equal(quantized, proposed.reshape(-1)):
         raise SystemExit('ADC conversion differs from native fixed-point reference')
@@ -129,9 +124,6 @@ def main():
                 'npz_sha256': sha(args.npz), 'baseline_sha256': sha(baseline_path),
                 'adc_scale': 64, 'cnn_input_gain': GAINS.tolist(),
                 'cnn_input_gain_ppm': GAIN_PPM.tolist(),
-                'cnn_input_baseline_uv': BASELINE_UV.tolist(),
-                'cnn_input_baseline_codes': BASELINE_CODES.tolist(),
-                'adc_full_scale_uv_pp': ADC_FULL_SCALE_UV_PP,
                 'native_score_scale': 1024, 'quantization_codes_checked': 4 * 4096,
                 'compile_command': command, 'harness_sha256': sha(harness),
                 'firmware': {str(p.relative_to(firmware)):sha(p) for p in sorted(firmware.rglob('*')) if p.is_file()},
