@@ -83,7 +83,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--part",
-        default="xcku5p-ffvb676-2-e",
+        default="xcku5p-ffvb676-3-e",
         help="Target FPGA part.",
     )
     parser.add_argument(

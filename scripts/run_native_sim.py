@@ -41,7 +41,7 @@ def main():
     (output/'sources.tcl').write_text(files)
     q = tcl_quote
     plusargs = f'-testplusarg REFERENCE={reference} -testplusarg WINDOWS={windows} -testplusarg OVERLOAD={int(args.overload)} -testplusarg GAP={args.gap} -testplusarg PHASE={args.phase} -testplusarg THRESHOLD={args.threshold & 0xffffffff:08x}'
-    script = f'''create_project native_system {q(output/'project')} -part xcku5p-ffvb676-2-e -force
+    script = f'''create_project native_system {q(output/'project')} -part xcku5p-ffvb676-3-e -force
 set_property target_language VHDL [current_project]
 set_property simulator_language Mixed [current_project]
 set_property XPM_LIBRARIES {{XPM_CDC XPM_MEMORY XPM_FIFO}} [current_project]

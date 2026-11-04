@@ -11,7 +11,7 @@ if {![info exists ::RUN_BUILD_OUT_DIR]} {
     set ::RUN_BUILD_OUT_DIR [file join $::RUN_BUILD_REPO_ROOT build vivado_ooc_ai_trigger]
 }
 if {![info exists ::RUN_BUILD_PART]} {
-    set ::RUN_BUILD_PART xcku5p-ffvb676-2-e
+    set ::RUN_BUILD_PART xcku5p-ffvb676-3-e
 }
 if {![info exists ::RUN_BUILD_TOP]} {
     set ::RUN_BUILD_TOP AI_TRIGGER_TOP

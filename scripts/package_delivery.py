@@ -202,7 +202,7 @@ def write_version(package_dir: Path, version: str) -> None:
             f"Generated UTC: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
             "Top: AI_TRIGGER_TOP",
             "Vivado target: 2023.2",
-            "Device used for OOC reports: xcku5p-ffvb676-2-e",
+            "Device used for OOC reports: xcku5p-ffvb676-3-e",
             "CLK_ADC target: 250 MHz",
             "CLK_CNN target: 200 MHz",
             "cnn-core-wrapper revision: " + wrapper_revision,
