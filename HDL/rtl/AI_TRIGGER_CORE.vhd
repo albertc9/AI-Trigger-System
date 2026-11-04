@@ -74,6 +74,9 @@ architecture structural of AI_TRIGGER_CORE is
     signal trigger_data4 : adc_data4_t;
     signal force_pipe : std_logic_vector(0 to TRIGGER_FILTER_LATENCY - 1) := (others => '0');
     signal force_trigger_delayed : std_logic;
+    type mode_pipe_t is array (0 to TRIGGER_FILTER_LATENCY - 1) of std_logic_vector(3 downto 0);
+    signal mode_pipe : mode_pipe_t := (others => (others => '0'));
+    signal trigger_mode_delayed : std_logic_vector(3 downto 0);
 
     signal live_ai_enable : std_logic;
     signal live_lane_we : std_logic_vector(N_LANES - 1 downto 0);
@@ -133,7 +136,9 @@ begin
             TRIGGER_DATA4 => trigger_data4
         );
 
-    -- External requests keep their beat alignment through the filter latency.
+    -- External and mode requests keep their beat alignment through the filter
+    -- latency.  Reset clears in-flight external requests; the mode pipe keeps
+    -- shifting the live request during reset, so it is current at release.
     process (CLK_ADC)
     begin
         if rising_edge(CLK_ADC) then
@@ -142,9 +147,11 @@ begin
             else
                 force_pipe <= FORCE_TRIGGER & force_pipe(0 to TRIGGER_FILTER_LATENCY - 2);
             end if;
+            mode_pipe <= TRIGGER_MODE & mode_pipe(0 to TRIGGER_FILTER_LATENCY - 2);
         end if;
     end process;
     force_trigger_delayed <= force_pipe(TRIGGER_FILTER_LATENCY - 1);
+    trigger_mode_delayed <= mode_pipe(TRIGGER_FILTER_LATENCY - 1);
 
     u_LIVE_DISTRIBUTOR : entity work.ADC_CHUNK_DISTRIBUTOR
         port map (
@@ -247,7 +254,7 @@ begin
             DATA_STR             => filter_data_str,
             ADC_DATA4            => raw_data4,
             TRIGGER_DATA4        => trigger_data4,
-            TRIGGER_MODE         => TRIGGER_MODE,
+            TRIGGER_MODE         => trigger_mode_delayed,
             FORCE_TRIGGER        => force_trigger_delayed,
             CNN_THRESH           => CNN_THRESH,
             HL_THRESH            => HL_THRESH,

@@ -44,8 +44,8 @@ The external interface uses clean 12-bit signed samples. It does not use a 16-bi
 `ADC_DATA` must carry the raw ADC samples. Do not filter them upstream: the
 Trigger Filter inside the block high-passes channels 0-3 for every trigger mode,
 and events return the raw input. The filter adds a fixed 17-cycle `CLK_ADC`
-latency to the whole input path, including `FORCE_TRIGGER`, so event windows
-keep their alignment to the input beats. The `AI_TRIGGER_TOP` generic
+latency to the whole input path, including `FORCE_TRIGGER` and `TRIGGER_MODE`,
+so event windows and mode changes keep their alignment to the input beats. The `AI_TRIGGER_TOP` generic
 `TRIGGER_FILTER_ENABLE` (default `true`) selects a bit-preserving bypass with
 the same latency; it is meant only for simulation fixtures that already include
 the filter.

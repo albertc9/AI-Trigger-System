@@ -100,8 +100,8 @@ channels 0-3 for every trigger mode: Hi-Lo, continuous AI and gated AI all decid
 on the filtered samples, while the event path keeps the original 12-bit samples.
 It is a bit-exact port of the gateware `adc_frontend_hpf` numerics (gateware
 `e20c459`), advances only on `DATA_STR` beats, and adds a fixed 17-cycle
-`CLK_ADC` latency; the raw beats, `DATA_STR` and `FORCE_TRIGGER` are delayed by
-the same amount. The `TRIGGER_FILTER_ENABLE` generic (default `true`) selects a
+`CLK_ADC` latency; the raw beats, `DATA_STR`, `FORCE_TRIGGER` and `TRIGGER_MODE`
+are delayed by the same amount. The `TRIGGER_FILTER_ENABLE` generic (default `true`) selects a
 bit-preserving bypass with the same latency, used only for simulation fixtures
 that already include the filter.
 
