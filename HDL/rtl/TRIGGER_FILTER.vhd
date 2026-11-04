@@ -34,7 +34,7 @@ entity TRIGGER_FILTER is
 end entity TRIGGER_FILTER;
 
 architecture rtl of TRIGGER_FILTER is
-    constant LATENCY       : positive := 17;
+    constant LATENCY       : positive := TRIGGER_FILTER_LATENCY;
     constant N_SECTIONS    : positive := 2;
     constant TAPS          : positive := 17;
     constant PRODUCT_SLOTS : positive := 32;  -- adder tree width; slots 17..31 are zero

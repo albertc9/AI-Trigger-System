@@ -161,7 +161,7 @@ class CnnPublicInterfaceTest(unittest.TestCase):
             self.assertRegex(text, r"TRIGGER_FILTER_ENABLE\s*:\s*boolean\s*:=\s*true")
         self.assertRegex(instance(top, "AI_TRIGGER_CORE"),
                          r"TRIGGER_FILTER_ENABLE\s*=>\s*TRIGGER_FILTER_ENABLE")
-        self.assertRegex(instance(wrap, "AI_TRIGGER_TOP"),
+        self.assertRegex(instance(wrap, "AI_TRIGGER_CORE"),
                          r"TRIGGER_FILTER_ENABLE\s*=>\s*TRIGGER_FILTER_ENABLE")
 
         trigger_filter = instance(core, "TRIGGER_FILTER")

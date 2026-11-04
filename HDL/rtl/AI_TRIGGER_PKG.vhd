@@ -40,6 +40,10 @@ package AI_TRIGGER_PKG is
     constant EVENT_OUTPUT_FIFO_ADDR_WIDTH : integer := 7;
     constant EVENT_OUTPUT_FIFO_DEPTH : integer := 2 ** EVENT_OUTPUT_FIFO_ADDR_WIDTH;
 
+    -- Trigger Filter pipeline; raw beats, DATA_STR and external requests are
+    -- delayed by the same number of CLK_ADC cycles.
+    constant TRIGGER_FILTER_LATENCY : positive := 17;
+
     -- Event rate monitor: a sliding window of one-second bins of ADC data time.
     constant EVENT_RATE_BIN_CHUNKS_1S : positive := 3_906_250; -- 1 s at 1 GSa/s
     constant EVENT_RATE_BINS : positive := 64;

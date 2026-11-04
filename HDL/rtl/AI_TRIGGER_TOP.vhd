@@ -3,7 +3,9 @@
 -- DAQ-facing out-of-context top.
 --
 -- Public interface:
---   * CLK_ADC domain ADC stream: DATA_STR + flat 384-bit ADC_DATA
+--   * CLK_ADC domain ADC stream: DATA_STR + flat 384-bit ADC_DATA, raw (unfiltered);
+--     the Trigger Filter inside the core high-passes channels 0..3 for every
+--     trigger mode, and events carry the raw input beats
 --   * CLK_CNN domain CNN inference clock
 --   * CLK_ADC domain runtime trigger configuration and operational status
 --   * CLK_ADC domain event stream: waveform batch, LAST, timestamp, and anchor
@@ -21,7 +23,8 @@ use work.AI_TRIGGER_PKG.all;
 
 entity AI_TRIGGER_TOP is
     generic (
-        EVENT_RATE_BIN_CHUNKS : positive := EVENT_RATE_BIN_CHUNKS_1S
+        EVENT_RATE_BIN_CHUNKS : positive := EVENT_RATE_BIN_CHUNKS_1S;
+        TRIGGER_FILTER_ENABLE : boolean := true
     );
     port (
         CLK_ADC        : in  std_logic;
@@ -75,7 +78,10 @@ begin
     end generate;
 
     u_CORE : entity work.AI_TRIGGER_CORE
-        generic map (EVENT_RATE_BIN_CHUNKS => EVENT_RATE_BIN_CHUNKS)
+        generic map (
+            EVENT_RATE_BIN_CHUNKS => EVENT_RATE_BIN_CHUNKS,
+            TRIGGER_FILTER_ENABLE => TRIGGER_FILTER_ENABLE
+        )
         port map (
             CLK_ADC        => CLK_ADC,
             CLK_CNN        => CLK_CNN,
