@@ -188,6 +188,9 @@ class CnnPublicInterfaceTest(unittest.TestCase):
         # External requests keep their beat alignment through the same latency.
         self.assertRegex(multimode, r"FORCE_TRIGGER\s*=>\s*force_trigger_delayed")
         self.assertRegex(core, r"force_pipe\s*:\s*std_logic_vector\(0 to TRIGGER_FILTER_LATENCY - 1\)")
+        # Mode requests stay ordered with external requests and data beats.
+        self.assertRegex(multimode, r"TRIGGER_MODE\s*=>\s*trigger_mode_delayed")
+        self.assertRegex(core, r"type\s+mode_pipe_t\s+is\s+array\s*\(0 to TRIGGER_FILTER_LATENCY - 1\)")
 
 
 
