@@ -195,7 +195,7 @@ begin
         end loop;
 
         for i in 1 to 200 loop
-            wait until rising_edge(clk);
+            wait until falling_edge(clk);
             assert event_valid = '0'
                 report "the raw-only pulse must not trigger Hi-Lo" severity failure;
         end loop;

@@ -39,7 +39,7 @@ begin
     u_dut : entity work.MULTIMODE_EVENT_PATH
         port map (
             CLK_ADC => clk, CLK_CNN => clk, RST_ADC => rst, RST_CNN => rst,
-            DATA_STR => data_str, ADC_DATA4 => adc_data4,
+            DATA_STR => data_str, ADC_DATA4 => adc_data4, TRIGGER_DATA4 => adc_data4,
             TRIGGER_MODE => requested_mode, FORCE_TRIGGER => '0',
             CNN_THRESH => (others => '0'), HL_THRESH => std_logic_vector(to_signed(100, 12)),
             HILO_WINDOW => std_logic_vector(to_unsigned(5, HILO_WINDOW_WIDTH)),

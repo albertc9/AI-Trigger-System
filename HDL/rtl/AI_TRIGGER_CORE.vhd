@@ -212,6 +212,7 @@ begin
             RST_CNN              => rst_cnn,
             DATA_STR             => DATA_STR,
             ADC_DATA4            => ADC_DATA4,
+            TRIGGER_DATA4        => ADC_DATA4,
             TRIGGER_MODE         => TRIGGER_MODE,
             FORCE_TRIGGER        => FORCE_TRIGGER,
             CNN_THRESH           => CNN_THRESH,
