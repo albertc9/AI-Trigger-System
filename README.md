@@ -111,7 +111,8 @@ fixed baseline. Conversion to native `ap_fixed<10,5,AP_RND,AP_SAT_SYM>` is
 `q = clamp(round(filtered*gain/2), -511, 511)`, sign-extended into each 16-bit
 slot. Two chronological ADC writes form a 512-bit native beat. See
 [CNNInputCalibration.md](docs/CNNInputCalibration.md). The gains are
-compile-time constants, not an online configuration port.
+compile-time constants, not an online configuration port. See the block-level
+[trigger filter qualification](docs/qualification/trigger_filter_20261104/README.md).
 
 ### Configuration
 

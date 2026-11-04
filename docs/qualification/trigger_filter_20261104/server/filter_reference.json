@@ -1,0 +1,17 @@
+{
+  "windows": 64,
+  "source": "seeded synthetic raw ADC stream",
+  "trigger_filter": "scripts/trigger_filter_reference.py (gateware adc_frontend_hpf e20c459)",
+  "cnn_input_gain_ppm": [
+    4837986,
+    4972914,
+    4869568,
+    4791486
+  ],
+  "native_score_scale": 1024,
+  "files": {
+    "adc.hex": "22620efdd992f687fd32adbf5b67a2b14d51a10d8e93c1f3d70e6148c58ddd0d",
+    "all_input.hex": "2fcec20d9f700b76d2bd754b5af1eb524d3a4c87289891310ede5e742567bcfe",
+    "all_expected.hex": "4111b86f1ba0d3d58ffad821800304a52f9171fd4f7c00aa4e71e013746fb6c4"
+  }
+}

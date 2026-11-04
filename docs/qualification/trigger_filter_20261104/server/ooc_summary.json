@@ -1,0 +1,137 @@
+{
+  "status": "routed OOC, both builds meet timing",
+  "server_root": "/home/work1/Works/ait-trigger-filter-20261104-9916771",
+  "vivado": "vivado v2023.2 (64-bit)",
+  "part": "xcku5p-ffvb676-3-e",
+  "adc_mhz": 250,
+  "cnn_mhz": 200,
+  "runs": {
+    "v4_3": {
+      "source_commit": "9916771",
+      "wns_ns": 0.091,
+      "tns_ns": 0.0,
+      "whs_ns": 0.003,
+      "ths_ns": 0.0,
+      "per_clock": {
+        "CLK_ADC": {
+          "wns_ns": 0.091,
+          "whs_ns": 0.04
+        },
+        "CLK_CNN": {
+          "wns_ns": 0.263,
+          "whs_ns": 0.003
+        }
+      },
+      "clb_luts": 106155,
+      "clb_registers": 87418,
+      "block_ram_tiles": 25.0,
+      "uram": 9,
+      "dsps": 720,
+      "methodology_rules": {
+        "XDCH-2": 904
+      },
+      "drc_rules": {
+        "DPIP-2": 235,
+        "DPOP-3": 192,
+        "DPOP-4": 702,
+        "RTSTAT-10": 1
+      },
+      "cdc_summary_rows": 4,
+      "cdc_rows": [
+        "Warning CLK_CNN CLK_ADC No Common Primary Clock Asynch Clock Groups 74 74 0 0 0",
+        "Warning input port clock CLK_ADC No Common Primary Clock False Path 1 1 0 0 0",
+        "Warning CLK_ADC CLK_CNN No Common Primary Clock Asynch Clock Groups 185 185 0 0 0",
+        "Warning input port clock CLK_CNN No Common Primary Clock False Path 1 1 0 0 0"
+      ],
+      "routing_errors": 0,
+      "default_activity_total_power_w": 7.828,
+      "trigger_filter": {
+        "total_luts": 30773,
+        "logic_luts": 30102,
+        "lutrams": 0,
+        "srls": 671,
+        "ffs": 35388,
+        "ramb36": 0,
+        "ramb18": 0,
+        "uram": 0,
+        "dsps": 656
+      },
+      "waveform_ring": {
+        "total_luts": 284,
+        "logic_luts": 224,
+        "lutrams": 60,
+        "srls": 0,
+        "ffs": 160,
+        "ramb36": 0,
+        "ramb18": 0,
+        "uram": 9,
+        "dsps": 0
+      }
+    },
+    "v4_2_1_baseline": {
+      "source_commit": "05dde72",
+      "wns_ns": 0.211,
+      "tns_ns": 0.0,
+      "whs_ns": 0.005,
+      "ths_ns": 0.0,
+      "per_clock": {
+        "CLK_ADC": {
+          "wns_ns": 0.211,
+          "whs_ns": 0.04
+        },
+        "CLK_CNN": {
+          "wns_ns": 0.348,
+          "whs_ns": 0.005
+        }
+      },
+      "clb_luts": 75462,
+      "clb_registers": 52010,
+      "block_ram_tiles": 25.0,
+      "uram": 6,
+      "dsps": 64,
+      "methodology_rules": {
+        "XDCH-2": 904
+      },
+      "drc_rules": {
+        "DPIP-2": 192,
+        "DPOP-3": 64,
+        "DPOP-4": 64,
+        "RTSTAT-10": 1
+      },
+      "cdc_summary_rows": 4,
+      "cdc_rows": [
+        "Warning CLK_CNN CLK_ADC No Common Primary Clock Asynch Clock Groups 74 74 0 0 0",
+        "Warning input port clock CLK_ADC No Common Primary Clock False Path 1 1 0 0 0",
+        "Warning CLK_ADC CLK_CNN No Common Primary Clock Asynch Clock Groups 185 185 0 0 0",
+        "Warning input port clock CLK_CNN No Common Primary Clock False Path 1 1 0 0 0"
+      ],
+      "routing_errors": 0,
+      "default_activity_total_power_w": 3.704,
+      "trigger_filter": null,
+      "waveform_ring": {
+        "total_luts": 282,
+        "logic_luts": 222,
+        "lutrams": 60,
+        "srls": 0,
+        "ffs": 160,
+        "ramb36": 0,
+        "ramb18": 0,
+        "uram": 6,
+        "dsps": 0
+      }
+    }
+  },
+  "delta_v4_3_minus_v4_2_1": {
+    "clb_luts": 30693,
+    "clb_registers": 35408,
+    "block_ram_tiles": 0.0,
+    "uram": 3,
+    "dsps": 656
+  },
+  "cdc_rows_identical": true,
+  "methodology_rules_identical": true,
+  "notes": [
+    "v4.2.1 05dde72 has HDL, Bender files and OOC Tcl identical to v4.2 ef510cf",
+    "worst hold in both builds is CNN core FIFO LUTRAM in CLK_CNN, outside the filter"
+  ]
+}
