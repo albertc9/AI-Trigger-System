@@ -1,6 +1,9 @@
 """The Trigger Filter integer reference is the exact RTL prediction."""
 import importlib.util
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -44,6 +47,17 @@ class TriggerFilterReferenceTest(unittest.TestCase):
         self.assertEqual(len(values), 48)
         self.assertEqual(values[:32], [raw[ch][4 * beat + s] for ch in range(8) for s in range(4)])
         self.assertEqual(values[32:], [filtered[ch][4 * beat + s] for ch in range(4) for s in range(4)])
+
+    @unittest.skipUnless(shutil.which('ghdl') and shutil.which('bender'), 'requires local HDL tools')
+    def test_rtl_matches_the_reference_bit_for_bit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'trigger_filter.txt'
+            REFERENCE.write_reference(path, REFERENCE.stimulus())
+            result = subprocess.run(
+                [sys.executable, str(ROOT / 'scripts/run_ghdl_tests.py'), 'tb_trigger_filter',
+                 '--generic', f'REFERENCE_FILE={path}'],
+                cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
 if __name__ == '__main__':
