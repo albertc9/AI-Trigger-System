@@ -12,12 +12,14 @@ architecture sim of tb_waveform_ring_buffer is
     signal rst             : std_logic := '1';
     signal data_str        : std_logic := '0';
     signal adc_data4       : adc_data4_t;
+    signal trigger_data4   : adc_data4_t;
     signal chunk_commit    : std_logic;
     signal commit_chunk_id : chunk_id_t;
     signal rd_en           : std_logic := '0';
     signal rd_chunk_id     : chunk_id_t := (others => '0');
     signal rd_batch_idx    : integer range 0 to N_BATCHES - 1 := 0;
     signal rd_data         : raw_adc_batch_t;
+    signal rd_trigger_data : raw_adc_batch_t;
     signal rd_valid        : std_logic;
     signal rd_hit          : std_logic;
 
@@ -42,11 +44,34 @@ architecture sim of tb_waveform_ring_buffer is
         return packed;
     end function;
 
-    procedure drive_batch(signal target : out adc_data4_t; chunk_id : integer; batch_id : integer) is
+    -- Filtered Trigger Waveform stimulus, deliberately different from raw.
+    function trigger_value(chunk_id : integer; batch_id : integer; ch : integer; sample : integer)
+        return std_logic_vector is
+    begin
+        return std_logic_vector(unsigned(sample_value(chunk_id, batch_id, ch, sample)) xor
+                                to_unsigned(16#A5C#, 12));
+    end function;
+
+    function expected_trigger_batch(chunk_id : integer; batch_id : integer) return raw_adc_batch_t is
+        variable packed : raw_adc_batch_t := (others => '0');
+    begin
+        for ch in 0 to N_TRIGGER_CH - 1 loop
+            for s in 0 to N_BATCH_S - 1 loop
+                packed((ch * N_BATCH_S + s) * 12 + 11 downto
+                       (ch * N_BATCH_S + s) * 12) :=
+                    trigger_value(chunk_id, batch_id, ch, s);
+            end loop;
+        end loop;
+        return packed;
+    end function;
+
+    procedure drive_batch(signal target : out adc_data4_t; signal trigger : out adc_data4_t;
+                          chunk_id : integer; batch_id : integer) is
     begin
         for ch in 0 to N_CH - 1 loop
             for s in 0 to N_BATCH_S - 1 loop
                 target(ch)(s) <= sample_value(chunk_id, batch_id, ch, s);
+                trigger(ch)(s) <= trigger_value(chunk_id, batch_id, ch, s);
             end loop;
         end loop;
     end procedure;
@@ -59,6 +84,7 @@ begin
             RST             => rst,
             DATA_STR        => data_str,
             ADC_DATA4       => adc_data4,
+            TRIGGER_DATA4   => trigger_data4,
             CHUNK_COMMIT    => chunk_commit,
             COMMIT_CHUNK_ID => commit_chunk_id,
             COMMIT_TIMESTAMP => open,
@@ -74,6 +100,7 @@ begin
             RD_CHUNK_ID     => rd_chunk_id,
             RD_BATCH_IDX    => rd_batch_idx,
             RD_DATA         => rd_data,
+            RD_TRIGGER_DATA => rd_trigger_data,
             RD_VALID        => rd_valid,
             RD_HIT          => rd_hit
         );
@@ -83,6 +110,7 @@ begin
         for ch in 0 to N_CH - 1 loop
             for s in 0 to N_BATCH_S - 1 loop
                 adc_data4(ch)(s) <= (others => '0');
+                trigger_data4(ch)(s) <= (others => '0');
             end loop;
         end loop;
 
@@ -91,7 +119,7 @@ begin
 
         for c in 0 to 2 loop
             for b in 0 to N_BATCHES - 1 loop
-                drive_batch(adc_data4, c, b);
+                drive_batch(adc_data4, trigger_data4, c, b);
                 data_str <= '1';
                 wait until rising_edge(clk);
                 if b = N_BATCHES - 1 then
@@ -122,6 +150,9 @@ begin
             severity failure;
         assert rd_data = expected_batch(1, 9)
             report "read batch data mismatch"
+            severity failure;
+        assert rd_trigger_data = expected_trigger_batch(1, 9)
+            report "filtered trigger plane must be read from the same address"
             severity failure;
 
         report "tb_waveform_ring_buffer passed";
