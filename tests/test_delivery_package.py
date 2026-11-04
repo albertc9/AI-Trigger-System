@@ -80,6 +80,14 @@ class DeliveryPackageTest(unittest.TestCase):
             self.assertIn("Hi-Lo windows: unsigned 8-bit accepted-sample counts", version)
             self.assertIn("CNN lanes: 2", version)
             self.assertIn("Score format: signed low 21 bits / 512", version)
+            self.assertIn("ADC input: raw samples; remove any upstream high-pass filter", version)
+            self.assertIn("Trigger filter: TRIGGER_FILTER on channels 0..3, bit-exact port of "
+                          "gateware adc_frontend_hpf e20c459, latency 17 CLK_ADC cycles", version)
+            self.assertIn("CNN input gain ppm: 4837986, 4972914, 4869568, 4791486 "
+                          "(fitted behind the Trigger Filter); no fixed baseline", version)
+            self.assertIn("rtl/ai-trigger/TRIGGER_FILTER.vhd", manifest)
+            self.assertNotIn("CNN_INPUT_OFFSET_PKG", manifest)
+            self.assertIn("Do not filter them upstream", readme)
             self.assertTrue((package / "constraints" / "ai_trigger_ooc.xdc").exists())
             self.assertTrue((package / "rtl" / "cnn-core" / "cnn_core.v").exists())
             self.assertTrue((package / "rtl" / "cnn-core-wrapper" / "hw" / "rtl" / "cnn_core_wrapper_top.v").exists())
