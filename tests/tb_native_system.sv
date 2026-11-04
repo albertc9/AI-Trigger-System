@@ -1,5 +1,8 @@
 `timescale 1ns/1ps
-module tb_native_system;
+module tb_native_system #(
+    // 0: bypass, for fixtures that already include the filter; 1: filter case.
+    parameter integer TRIGGER_FILTER_ENABLE = 0
+);
     localparam MAX_WINDOWS = 4096;
     // Short event-rate bins: one run publishes several bins and never fills
     // the 64-bin window, so each published count equals all events since reset.
@@ -43,7 +46,8 @@ module tb_native_system;
         qualifies = ($itor($signed(native_score[20:0])) / 1024.0) >
                     ($itor($signed(external_threshold)) / 16.0);
     endfunction
-    AI_TRIGGER_TOP_TB_WRAP #(.DIRECT_ADC(1), .EVENT_RATE_BIN_CHUNKS(EVENT_RATE_BIN_CHUNKS)) dut (
+    AI_TRIGGER_TOP_TB_WRAP #(.DIRECT_ADC(1), .EVENT_RATE_BIN_CHUNKS(EVENT_RATE_BIN_CHUNKS),
+                             .TRIGGER_FILTER_ENABLE(TRIGGER_FILTER_ENABLE)) dut (
         .CLK_ADC(clk_adc), .ADC_SRC_CLK(clk_adc), .CLK_CNN(clk_cnn), .RST(rst),
         .DATA_STR(data_str), .ADC_DATA4_FLAT(adc_data), .TRIGGER_MODE(4'd2),
         .FORCE_TRIGGER(1'b0), .CNN_THRESH(threshold), .HL_THRESH(12'd100),

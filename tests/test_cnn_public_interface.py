@@ -148,7 +148,7 @@ class CnnPublicInterfaceTest(unittest.TestCase):
     def test_system_benches_select_the_trigger_filter_explicitly(self) -> None:
         for name in ("tests/tb_native_system.sv", "tests/tb_native_modes.sv"):
             bench = read(name)
-            self.assertRegex(bench, r"parameter\s+bit\s+TRIGGER_FILTER_ENABLE\s*=\s*0")
+            self.assertRegex(bench, r"parameter\s+integer\s+TRIGGER_FILTER_ENABLE\s*=\s*0")
             self.assertIn(".TRIGGER_FILTER_ENABLE(TRIGGER_FILTER_ENABLE)", bench)
         self.assertIn("PASS native filtered Hi-Lo", read("tests/tb_native_modes.sv"))
 

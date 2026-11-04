@@ -22,12 +22,16 @@ def main():
     parser.add_argument('--overload', action='store_true')
     parser.add_argument('--gap', type=int, default=0)
     parser.add_argument('--phase', type=float, default=0)
+    parser.add_argument('--trigger-filter', action='store_true',
+                        help='Elaborate with the Trigger Filter enabled; the system bench uses the filter/ bundle.')
     parser.add_argument('--threshold', type=lambda x:int(x,0), default=0,
                         help='Signed 32-bit external threshold word; real threshold = word / 16.')
     args = parser.parse_args()
     if not -(1 << 31) <= args.threshold < (1 << 31):
         parser.error('threshold must fit the signed 32-bit external format (unit 1/16)')
     reference, output = args.reference.resolve(), args.output.resolve()
+    if args.trigger_filter and args.testbench == 'tb_native_system':
+        reference = reference/'filter'
     metadata = json.loads((reference/'reference.json').read_text())
     for name, digest in metadata['files'].items():
         if hashlib.sha256((reference/name).read_bytes()).hexdigest() != digest:
@@ -50,6 +54,7 @@ add_files -fileset sim_1 {q(ROOT/('tests/'+args.testbench+'.sv'))}
 set_property top {args.testbench} [get_filesets sim_1]
 set_property xsim.simulate.runtime all [get_filesets sim_1]
 set_property -name xsim.simulate.xsim.more_options -value {q(plusargs)} -objects [get_filesets sim_1]
+{'set_property -name xsim.elaborate.xelab.more_options -value {-generic_top TRIGGER_FILTER_ENABLE=1} -objects [get_filesets sim_1]' if args.trigger_filter else ''}
 update_compile_order -fileset sources_1
 update_compile_order -fileset sim_1
 launch_simulation
