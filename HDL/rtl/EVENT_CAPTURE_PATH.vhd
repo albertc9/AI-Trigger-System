@@ -70,6 +70,7 @@ begin
             RST             => RST_ADC,
             DATA_STR        => DATA_STR,
             ADC_DATA4       => ADC_DATA4,
+            TRIGGER_DATA4   => ADC_DATA4,
             CHUNK_COMMIT    => chunk_commit,
             COMMIT_CHUNK_ID => commit_chunk_id,
             COMMIT_TIMESTAMP => open,
