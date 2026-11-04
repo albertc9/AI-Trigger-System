@@ -145,6 +145,43 @@ class CnnPublicInterfaceTest(unittest.TestCase):
         self.assertRegex(sv_tb, r"wire\s+event_rate_high")
         self.assertIn(".EVENT_RATE_BIN_CHUNKS (EVENT_RATE_BIN_CHUNKS)", sv_tb)
 
+    def test_core_filters_trigger_channels_and_records_raw_beats(self) -> None:
+        pkg = read("HDL/rtl/AI_TRIGGER_PKG.vhd")
+        top = read("HDL/rtl/AI_TRIGGER_TOP.vhd")
+        core = read("HDL/rtl/AI_TRIGGER_CORE.vhd")
+        wrap = read("HDL/sim/AI_TRIGGER_TOP_TB_WRAP.vhd")
+
+        def instance(text: str, entity: str) -> str:
+            match = re.search(r"entity work\." + entity + r"\b.*?\n\s*\);", text, re.S)
+            self.assertIsNotNone(match, entity)
+            return match.group(0)
+
+        self.assertRegex(pkg, r"TRIGGER_FILTER_LATENCY\s*:\s*positive\s*:=\s*17")
+        for text in (top, core, wrap):
+            self.assertRegex(text, r"TRIGGER_FILTER_ENABLE\s*:\s*boolean\s*:=\s*true")
+        self.assertRegex(instance(top, "AI_TRIGGER_CORE"),
+                         r"TRIGGER_FILTER_ENABLE\s*=>\s*TRIGGER_FILTER_ENABLE")
+        self.assertRegex(instance(wrap, "AI_TRIGGER_TOP"),
+                         r"TRIGGER_FILTER_ENABLE\s*=>\s*TRIGGER_FILTER_ENABLE")
+
+        trigger_filter = instance(core, "TRIGGER_FILTER")
+        for pattern in (r"ENABLE\s*=>\s*TRIGGER_FILTER_ENABLE", r"RST\s*=>\s*rst_adc",
+                        r"DATA_STR\s*=>\s*DATA_STR\b", r"ADC_DATA4\s*=>\s*ADC_DATA4\b",
+                        r"DATA_STR_OUT\s*=>\s*filter_data_str", r"RAW_DATA4\s*=>\s*raw_data4",
+                        r"TRIGGER_DATA4\s*=>\s*trigger_data4"):
+            self.assertRegex(trigger_filter, pattern)
+        # Continuous AI packs the filtered view; every consumer sees the delayed strobe.
+        distributor = instance(core, "ADC_CHUNK_DISTRIBUTOR")
+        self.assertRegex(distributor, r"DATA_STR\s*=>\s*filter_data_str")
+        self.assertRegex(distributor, r"ADC_DATA4\s*=>\s*trigger_data4")
+        multimode = instance(core, "MULTIMODE_EVENT_PATH")
+        self.assertRegex(multimode, r"DATA_STR\s*=>\s*filter_data_str")
+        self.assertRegex(multimode, r"\bADC_DATA4\s*=>\s*raw_data4")
+        self.assertRegex(multimode, r"TRIGGER_DATA4\s*=>\s*trigger_data4")
+        # External requests keep their beat alignment through the same latency.
+        self.assertRegex(multimode, r"FORCE_TRIGGER\s*=>\s*force_trigger_delayed")
+        self.assertRegex(core, r"force_pipe\s*:\s*std_logic_vector\(0 to TRIGGER_FILTER_LATENCY - 1\)")
+
 
 
 
