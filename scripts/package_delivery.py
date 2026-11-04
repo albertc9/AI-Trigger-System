@@ -185,6 +185,21 @@ def write_add_files_tcl(package_dir: Path, rtl_paths: list[Path]) -> None:
     (script_dir / "add_files.tcl").write_text("\n".join(lines), encoding="utf-8")
 
 
+def trigger_input_lines() -> list[str]:
+    rtl = ROOT / "HDL" / "rtl"
+    latency = re.search(r"TRIGGER_FILTER_LATENCY\s*:\s*positive\s*:=\s*(\d+)",
+                        (rtl / "AI_TRIGGER_PKG.vhd").read_text(encoding="utf-8")).group(1)
+    gains = re.search(r"CNN_INPUT_GAIN_PPM\s*:.*?:=\s*\((.*?)\);",
+                      (rtl / "CNN_INPUT_GAIN_PKG.vhd").read_text(encoding="utf-8"), re.S).group(1)
+    ppm = [value.replace("_", "") for _, value in re.findall(r"(\d+)\s*=>\s*([\d_]+)", gains)]
+    return [
+        "ADC input: raw samples; remove any upstream high-pass filter",
+        "Trigger filter: TRIGGER_FILTER on channels 0..3, bit-exact port of gateware "
+        f"adc_frontend_hpf e20c459, latency {latency} CLK_ADC cycles",
+        f"CNN input gain ppm: {', '.join(ppm)} (fitted behind the Trigger Filter); no fixed baseline",
+    ]
+
+
 def write_version(package_dir: Path, version: str) -> None:
     commit = git_value(["rev-parse", "--short=12", "HEAD"], "unknown") + git_dirty_suffix()
     branch = git_value(["branch", "--show-current"], "unknown")
@@ -211,6 +226,7 @@ def write_version(package_dir: Path, version: str) -> None:
             "Hi-Lo windows: unsigned 8-bit accepted-sample counts",
             "CNN lanes: 2",
             "CNN input: 32 x 512-bit transfers per 256 x 4 window",
+            *trigger_input_lines(),
             "Score format: signed low 21 bits / 512",
             "CNN_THRESH format: signed 32-bit two's-complement / 16 (step 0.0625)",
             "",

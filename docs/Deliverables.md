@@ -4,7 +4,8 @@
 
 This version receives 8 channels of 1 Gsa/s data and records one 256-sample,
 eight-channel waveform for each accepted trigger. Channels 0-3 feed the
-configured trigger algorithm; channels 0-7 are preserved in event output.
+configured trigger algorithm through a built-in high-pass Trigger Filter;
+channels 0-7 are preserved unfiltered in event output.
 `TRIGGER_MODE[3:0]` selects Capture-All, External, AI, Hi-Lo, or Hi-Lo-gated AI
 at runtime without changing the bitstream.
 
@@ -39,6 +40,15 @@ ADC_DATA[(ch * 4 + sample) * 12 + 11 : (ch * 4 + sample) * 12]
 ```
 
 The external interface uses clean 12-bit signed samples. It does not use a 16-bit sample container or low-bit zero padding.
+
+`ADC_DATA` must carry the raw ADC samples. Do not filter them upstream: the
+Trigger Filter inside the block high-passes channels 0-3 for every trigger mode,
+and events return the raw input. The filter adds a fixed 17-cycle `CLK_ADC`
+latency to the whole input path, including `FORCE_TRIGGER`, so event windows
+keep their alignment to the input beats. The `AI_TRIGGER_TOP` generic
+`TRIGGER_FILTER_ENABLE` (default `true`) selects a bit-preserving bypass with
+the same latency; it is meant only for simulation fixtures that already include
+the filter.
 
 ### Upstream Interface
 
@@ -246,12 +256,14 @@ encodings must be migrated; native score data itself is unchanged.
 | Native lower bound (equality does not trigger) | `32'hFFFF8000` | -32768 | -2048 |
 | Accept every current native score | `32'hFFFF7FFF` | -32769 | -2048.0625 |
 
-The unchanged signed 12-bit ADC input is converted inside the system using
-`q = clamp(round(11 * raw / 5), -511, 511)` and sign-extended into 16-bit slots.
-This implements native `ap_fixed<10,5,AP_RND,AP_SAT_SYM>` at model scale
-`4.4*raw/64`, using the exact fixed gain 22/5.
-The fixed bench gain applies only at CNN ingress, including gated replay.
-Hi-Lo inputs and raw event samples retain their original ADC scale.
+Inside the system, the Trigger Filter output of channel `ch` is converted with
+`q = clamp(round(filtered * gain[ch] / 2), -511, 511)` and sign-extended into
+16-bit slots. This implements native `ap_fixed<10,5,AP_RND,AP_SAT_SYM>` at model
+scale `filtered * gain[ch] / 64`. The gains are 4.837986, 4.972914, 4.869568 and
+4.791486, fitted behind the filter; there is no fixed baseline.
+The gain applies only at CNN ingress, including gated replay.
+Hi-Lo decides on the filtered samples at ADC scale; raw event samples are never
+filtered or scaled.
 Two chronological ADC writes form each 512-bit CNN input beat; earliest time
 and lowest channel occupy the low bits. Raw event samples are not quantized.
 
