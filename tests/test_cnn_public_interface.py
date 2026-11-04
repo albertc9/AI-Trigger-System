@@ -145,6 +145,13 @@ class CnnPublicInterfaceTest(unittest.TestCase):
         self.assertRegex(sv_tb, r"wire\s+event_rate_high")
         self.assertIn(".EVENT_RATE_BIN_CHUNKS (EVENT_RATE_BIN_CHUNKS)", sv_tb)
 
+    def test_system_benches_select_the_trigger_filter_explicitly(self) -> None:
+        for name in ("tests/tb_native_system.sv", "tests/tb_native_modes.sv"):
+            bench = read(name)
+            self.assertRegex(bench, r"parameter\s+bit\s+TRIGGER_FILTER_ENABLE\s*=\s*0")
+            self.assertIn(".TRIGGER_FILTER_ENABLE(TRIGGER_FILTER_ENABLE)", bench)
+        self.assertIn("PASS native filtered Hi-Lo", read("tests/tb_native_modes.sv"))
+
     def test_core_filters_trigger_channels_and_records_raw_beats(self) -> None:
         pkg = read("HDL/rtl/AI_TRIGGER_PKG.vhd")
         top = read("HDL/rtl/AI_TRIGGER_TOP.vhd")
