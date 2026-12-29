@@ -52,6 +52,7 @@ begin
             RST                  => rst,
             DATA_STR             => data_str,
             ADC_DATA4            => adc_data4,
+            TRIGGER_DATA4        => adc_data4,
             CHUNK_COMMIT         => chunk_commit,
             COMMIT_CHUNK_ID      => commit_chunk_id,
             COMMIT_TIMESTAMP     => commit_timestamp,

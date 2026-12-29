@@ -17,12 +17,15 @@ Editable source: [`pic/trigger_system_architecture.drawio`](pic/trigger_system_a
 and [`trigger_system_architecture.drawio.pdf`](pic/trigger_system_architecture.drawio.pdf).
 
 The raw eight-channel stream always advances one shared 64-chunk waveform ring.
-Only the active trigger path creates work. The event recorder, output FIFO, ring,
+A high-pass Trigger Filter on channels 0-3 feeds every trigger mode; the ring
+also keeps those filtered channels for gated AI, and events always carry the raw
+input beats. Only the active trigger path creates work. The event recorder, output FIFO, ring,
 two CNN lanes, and Hi-Lo engine are shared across modes.
 
 ```text
 AI_TRIGGER_TOP
   AI_TRIGGER_CORE
+    TRIGGER_FILTER                 high-pass channels 0-3, matched raw delay
     ADC_CHUNK_DISTRIBUTOR          continuous AI input
     CNN_CORE_LANE x 2              shared CNN inference lanes
     CNN_RESULT_ARBITER
@@ -32,7 +35,7 @@ AI_TRIGGER_TOP
       HILO_INPUT_ADAPTER
       HILO_TRIGGER_CTRL            Bender-managed PRE_TRIGGER wrapper
       GATED_CNN_READER             centered ring window to a free CNN lane
-      WAVEFORM_RING_BUFFER         64 chunks, eight raw channels
+      WAVEFORM_RING_BUFFER         64 chunks, eight raw + four filtered channels
       RING_READ_ARBITER
       EVENT_RECORDER
       EVENT_OUTPUT_FIFO
@@ -92,13 +95,24 @@ ADC_DATA[(ch * 4 + sample) * 12 +: 12] = ADC_DATA4(ch)(sample)
 `DATA_STR` is the beat-valid signal. There is no ADC backpressure port; every
 beat with `DATA_STR=1` is accepted.
 
-The CNN uses channels 0-3 with a fixed bench gain of 4.4 (exactly 22/5), at
-model scale `4.4*raw/64`. Conversion to native `ap_fixed<10,5,AP_RND,AP_SAT_SYM>`
-is `q = clamp(round(11*raw/5), -511, 511)`, sign-extended into each 16-bit slot.
-Two chronological ADC writes form a 512-bit native beat. The event path keeps
-the original 12-bit samples. Hi-Lo also evaluates the original samples; gated
-AI applies gain only when replaying its selected window into the CNN.
-The gain is currently a compile-time constant, not an online configuration port.
+`ADC_DATA` must be the raw, unfiltered ADC stream. `TRIGGER_FILTER` high-passes
+channels 0-3 for every trigger mode: Hi-Lo, continuous AI and gated AI all decide
+on the filtered samples, while the event path keeps the original 12-bit samples.
+It is a bit-exact port of the gateware `adc_frontend_hpf` numerics (gateware
+`e20c459`), advances only on `DATA_STR` beats, and adds a fixed 17-cycle
+`CLK_ADC` latency; the raw beats, `DATA_STR`, `FORCE_TRIGGER` and `TRIGGER_MODE`
+are delayed by the same amount. The `TRIGGER_FILTER_ENABLE` generic (default `true`) selects a
+bit-preserving bypass with the same latency, used only for simulation fixtures
+that already include the filter.
+
+The CNN converts the filtered channels with per-channel gains fitted behind the
+filter (`CNN_INPUT_GAIN_PKG.vhd`), at model scale `filtered*gain/64`, without a
+fixed baseline. Conversion to native `ap_fixed<10,5,AP_RND,AP_SAT_SYM>` is
+`q = clamp(round(filtered*gain/2), -511, 511)`, sign-extended into each 16-bit
+slot. Two chronological ADC writes form a 512-bit native beat. See
+[CNNInputCalibration.md](docs/CNNInputCalibration.md). The gains are
+compile-time constants, not an online configuration port. See the block-level
+[trigger filter qualification](docs/qualification/trigger_filter_20261104/README.md).
 
 ### Configuration
 
@@ -107,7 +121,7 @@ The gain is currently a compile-time constant, not an online configuration port.
 | `TRIGGER_MODE[3:0]` | Requested runtime mode |
 | `FORCE_TRIGGER` | External housekeeping trigger pulse |
 | `CNN_THRESH[31:0]` | Stable signed 32-bit threshold word, unit 1/16 (step 0.0625) |
-| `HL_THRESH[11:0]` | Non-negative Hi-Lo threshold in raw ADC codes |
+| `HL_THRESH[11:0]` | Non-negative Hi-Lo threshold in ADC codes of the filtered trigger channels |
 | `HILO_WINDOW[7:0]` | Hi-Lo high/low window, 0–255 accepted samples |
 | `COINC_WINDOW[7:0]` | Cross-channel coincidence window, 0–255 accepted samples |
 | `BIN_THR[3:0]` | Required channel multiplicity, valid range 1-4 |
@@ -184,6 +198,7 @@ Main integration files:
 | --- | --- |
 | `HDL/rtl/AI_TRIGGER_TOP.vhd` | DAQ-facing OOC boundary |
 | `HDL/rtl/AI_TRIGGER_CORE.vhd` | CNN cluster and multimode integration |
+| `HDL/rtl/TRIGGER_FILTER.vhd` | High-pass Trigger Filter for channels 0-3 |
 | `HDL/rtl/MULTIMODE_EVENT_PATH.vhd` | Shared mode, ring, trigger, and event path |
 | `HDL/rtl/TRIGGER_MODE_CTRL.vhd` | Safe runtime mode switching |
 | `HDL/rtl/HILO_TRIGGER_CTRL.vhd` | Hi-Lo wrapper, rate protection, request generation |
@@ -217,9 +232,12 @@ can change compiled code independently of the published pins.
 
 ## Native CNN validation
 
-Current normalized fixtures use `round(X*64/4.4)` before the fixed gain;
-physical-voltage CSVs retain their original ADC scale. See the
-[fixed 4.4 gain qualification](docs/qualification/fixed_cnn_gain_x4p4_20261014/README.md).
+Normalized fixtures are encoded as `round(X*64/gain[ch])` with the per-channel
+gains and run with the Trigger Filter bypassed, because they already include the
+filter; a seeded raw stream from `scripts/trigger_filter_reference.py` covers the
+filter itself. Physical-voltage CSVs retain their original ADC scale. See the
+[fixed 4.4 gain qualification](docs/qualification/fixed_cnn_gain_x4p4_20261014/README.md)
+for the earlier common-gain encoding.
 
 See the [fixed x6 gain validation](docs/qualification/fixed_cnn_gain_x6_20261004/README.md)
 for the v3.6 change and its validation limits. Normalized model fixtures are

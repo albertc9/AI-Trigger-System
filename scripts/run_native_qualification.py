@@ -17,6 +17,8 @@ CASES = {
     'lane-reset': ['--testbench','tb_native_lane'],
     'modes': ['--testbench','tb_native_modes'],
     'overload': ['--overload'],
+    'filter': ['--trigger-filter','--threshold','-2147483648'],
+    'hilo-filter': ['--testbench','tb_native_modes','--trigger-filter'],
 }
 
 

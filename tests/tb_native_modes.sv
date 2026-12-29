@@ -1,5 +1,8 @@
 `timescale 1ns/1ps
-module tb_native_modes;
+module tb_native_modes #(
+    // 0: bypass for the gated reference waveform; 1: filtered Hi-Lo case only.
+    parameter integer TRIGGER_FILTER_ENABLE = 0
+);
     reg clk_adc=0, clk_cnn=0, rst=1, data_str=0, force_trigger=0;
     always #2 clk_adc=~clk_adc;
     always #2.5 clk_cnn=~clk_cnn;
@@ -7,6 +10,9 @@ module tb_native_modes;
     reg [383:0] adc_data=0;
     reg [31:0] cnn_thresh=32'h80000000;
     reg [383:0] waveform [0:191];
+    reg [383:0] stimulus [0:383];
+    bit filtered_case=0;
+    integer filtered_anchor=0;
     reg [31:0] expected [0:0];
     wire event_valid, event_last, event_loss, score_valid;
     wire [383:0] event_data;
@@ -18,7 +24,7 @@ module tb_native_modes;
     integer event_beats=0, score_count=0, expected_beats=0;
     reg ready=1;
     string reference;
-    AI_TRIGGER_TOP_TB_WRAP #(.DIRECT_ADC(1)) dut (
+    AI_TRIGGER_TOP_TB_WRAP #(.DIRECT_ADC(1), .TRIGGER_FILTER_ENABLE(TRIGGER_FILTER_ENABLE)) dut (
         .CLK_ADC(clk_adc), .ADC_SRC_CLK(clk_adc), .CLK_CNN(clk_cnn), .RST(rst),
         .DATA_STR(data_str), .ADC_DATA4_FLAT(adc_data), .TRIGGER_MODE(mode),
         .FORCE_TRIGGER(force_trigger), .CNN_THRESH(cnn_thresh), .HL_THRESH(12'd100),
@@ -39,10 +45,20 @@ module tb_native_modes;
         if (event_loss || dropped || ring_miss) $fatal(1,"mode %0d lost an event",mode);
         if (event_valid && ready) begin
             if (event_beats >= expected_beats) $fatal(1,"extra event mode=%0d",mode);
-            if (event_data !== waveform[(mode==0 ? 64 : 38)+event_beats])
-                $fatal(1,"mode %0d raw window mismatch at beat %0d",mode,event_beats);
-            if (timestamp !== (mode==0 ? first_timestamp+event_beats/64 : 1) || offset !== (mode==0 ? 0 : 5))
-                $fatal(1,"mode %0d anchor mismatch time=%0d offset=%0d",mode,timestamp,offset);
+            if (filtered_case) begin
+                if (event_beats == 0) begin
+                    filtered_anchor = timestamp*64 + offset;
+                    if (filtered_anchor < 256 || filtered_anchor > 260)
+                        $fatal(1,"filtered Hi-Lo anchor %0d is not at the filtered spike",filtered_anchor);
+                end
+                if (event_data !== stimulus[filtered_anchor-31+event_beats])
+                    $fatal(1,"filtered Hi-Lo event must carry the raw beat %0d",event_beats);
+            end else begin
+                if (event_data !== waveform[(mode==0 ? 64 : 38)+event_beats])
+                    $fatal(1,"mode %0d raw window mismatch at beat %0d",mode,event_beats);
+                if (timestamp !== (mode==0 ? first_timestamp+event_beats/64 : 1) || offset !== (mode==0 ? 0 : 5))
+                    $fatal(1,"mode %0d anchor mismatch time=%0d offset=%0d",mode,timestamp,offset);
+            end
             if (event_score !== (mode==4 ? expected[0] : 0)) $fatal(1,"event score mismatch");
             if (event_last !== (event_beats%64==63)) $fatal(1,"partial event");
             event_beats++;
@@ -78,7 +94,46 @@ module tb_native_modes;
             $fatal(1,"unexpected CNN work in mode %0d",selected);
         $display("PASS native mode=%0d events=%0d CNN=%0d",selected,event_beats/64,score_count);
     endtask
+    // Hi-Lo on the Filtered Trigger Waveform. Channel 0 holds DC -300, steps to
+    // +200 at sample 512 (a raw Hi-Lo pair; the filtered step never goes below
+    // -46), then a one-sample unipolar spike to +600 at sample 1025 (no raw low;
+    // filtered +295/-177). Channels 4..7 carry a raw-only pattern.
+    task automatic run_filtered_hilo;
+        integer n, value;
+        for (integer beat=0;beat<384;beat++) begin
+            stimulus[beat]=0;
+            for (integer s=0;s<4;s++) begin
+                n=beat*4+s;
+                value=(n<512) ? -300 : 200;
+                if (n==1025) value=600;
+                stimulus[beat][s*12 +: 12]=value;
+                for (integer ch=4;ch<8;ch++)
+                    stimulus[beat][(ch*4+s)*12 +: 12]=(n+ch*100)%2048;
+            end
+        end
+        rst=1; data_str=0; force_trigger=0; ready=1; mode=3; cnn_thresh=32'h80000000;
+        filtered_case=1;
+        repeat(40) @(negedge clk_adc);
+        event_beats=0; score_count=0; expected_beats=64;
+        rst=0;
+        repeat(40) @(negedge clk_adc);
+        for (integer i=0;i<384;i++) begin
+            adc_data=stimulus[i]; data_str=1;
+            ready=(i%11!=2);
+            @(negedge clk_adc);
+        end
+        data_str=0; ready=1;
+        wait(event_beats==expected_beats);
+        repeat(200) @(negedge clk_adc);
+        if (score_count!=0) $fatal(1,"unexpected CNN work in filtered Hi-Lo");
+        $display("PASS native filtered Hi-Lo events=%0d anchor=%0d",event_beats/64,filtered_anchor);
+    endtask
     initial begin
+        if (TRIGGER_FILTER_ENABLE) begin
+            run_filtered_hilo();
+            $display("PASS native modes complete");
+            $finish;
+        end
         if (!$value$plusargs("REFERENCE=%s",reference)) $fatal(1,"missing reference");
         $readmemh($sformatf("%s/gated/adc.hex",reference),waveform);
         $readmemh($sformatf("%s/gated/all_expected.hex",reference),expected);

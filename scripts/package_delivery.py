@@ -185,6 +185,26 @@ def write_add_files_tcl(package_dir: Path, rtl_paths: list[Path]) -> None:
     (script_dir / "add_files.tcl").write_text("\n".join(lines), encoding="utf-8")
 
 
+def native_score_fraction_bits() -> int:
+    pkg = (ROOT / "HDL" / "rtl" / "AI_TRIGGER_PKG.vhd").read_text(encoding="utf-8")
+    return int(re.search(r"CNN_SCORE_FRAC_BITS\s*:\s*natural\s*:=\s*(\d+)", pkg).group(1))
+
+
+def trigger_input_lines() -> list[str]:
+    rtl = ROOT / "HDL" / "rtl"
+    latency = re.search(r"TRIGGER_FILTER_LATENCY\s*:\s*positive\s*:=\s*(\d+)",
+                        (rtl / "AI_TRIGGER_PKG.vhd").read_text(encoding="utf-8")).group(1)
+    gains = re.search(r"CNN_INPUT_GAIN_PPM\s*:.*?:=\s*\((.*?)\);",
+                      (rtl / "CNN_INPUT_GAIN_PKG.vhd").read_text(encoding="utf-8"), re.S).group(1)
+    ppm = [value.replace("_", "") for _, value in re.findall(r"(\d+)\s*=>\s*([\d_]+)", gains)]
+    return [
+        "ADC input: raw samples; remove any upstream high-pass filter",
+        "Trigger filter: TRIGGER_FILTER on channels 0..3, bit-exact port of gateware "
+        f"adc_frontend_hpf e20c459, latency {latency} CLK_ADC cycles",
+        f"CNN input gain ppm: {', '.join(ppm)} (fitted behind the Trigger Filter); no fixed baseline",
+    ]
+
+
 def write_version(package_dir: Path, version: str) -> None:
     commit = git_value(["rev-parse", "--short=12", "HEAD"], "unknown") + git_dirty_suffix()
     branch = git_value(["branch", "--show-current"], "unknown")
@@ -202,7 +222,7 @@ def write_version(package_dir: Path, version: str) -> None:
             f"Generated UTC: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
             "Top: AI_TRIGGER_TOP",
             "Vivado target: 2023.2",
-            "Device used for OOC reports: xcku5p-ffvb676-2-e",
+            "Device used for OOC reports: xcku5p-ffvb676-3-e",
             "CLK_ADC target: 250 MHz",
             "CLK_CNN target: 200 MHz",
             "cnn-core-wrapper revision: " + wrapper_revision,
@@ -211,7 +231,8 @@ def write_version(package_dir: Path, version: str) -> None:
             "Hi-Lo windows: unsigned 8-bit accepted-sample counts",
             "CNN lanes: 2",
             "CNN input: 32 x 512-bit transfers per 256 x 4 window",
-            "Score format: signed low 21 bits / 512",
+            *trigger_input_lines(),
+            "Score format: signed low 21 bits / " + str(2 ** native_score_fraction_bits()),
             "CNN_THRESH format: signed 32-bit two's-complement / 16 (step 0.0625)",
             "",
         ]

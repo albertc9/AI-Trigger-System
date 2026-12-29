@@ -45,7 +45,7 @@ class RunVivadoSimMultimodeConfigurationTest(unittest.TestCase):
         project = Path("/tmp/scan-vendor/project/ai_trigger_scan.xpr")
         tcl = RUN_VIVADO_SIM.build_tcl(args, ROOT, project)
         self.assertIn("create_project ai_trigger_scan {/tmp/scan-vendor/project}", tcl)
-        self.assertIn("-part xcku5p-ffvb676-2-e", tcl)
+        self.assertIn("-part xcku5p-ffvb676-3-e", tcl)
         self.assertIn("set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY XPM_FIFO}", tcl)
         self.assertIn("set_property top tb_AI_TRIGGER_TOP", tcl)
         self.assertIn("set ::RUN_SIM_PROJECT {/tmp/scan-vendor/project/ai_trigger_scan.xpr}", tcl)

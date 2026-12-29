@@ -18,10 +18,10 @@ dependencies:
 
 sources:
   - HDL/rtl/CNN_INPUT_GAIN_PKG.vhd
-  - HDL/rtl/CNN_INPUT_OFFSET_PKG.vhd
   - HDL/rtl/CNN_INPUT_CALIBRATION_PKG.vhd
   - HDL/rtl/AI_TRIGGER_PKG.vhd
   - HDL/rtl/RESET_SYNC.vhd
+  - HDL/rtl/TRIGGER_FILTER.vhd
   - HDL/rtl/TRIGGER_MODE_CTRL.vhd
   - HDL/rtl/HOUSEKEEPING_TRIGGER_CTRL.vhd
   - HDL/rtl/HILO_INPUT_ADAPTER.vhd

@@ -21,7 +21,8 @@ use work.AI_TRIGGER_PKG.all;
 entity AI_TRIGGER_TOP_TB_WRAP is
     generic (
         DIRECT_ADC : boolean := false;
-        EVENT_RATE_BIN_CHUNKS : positive := EVENT_RATE_BIN_CHUNKS_1S
+        EVENT_RATE_BIN_CHUNKS : positive := EVENT_RATE_BIN_CHUNKS_1S;
+        TRIGGER_FILTER_ENABLE : boolean := true
     );
     port (
         CLK_ADC         : in  std_logic;
@@ -137,7 +138,10 @@ begin
     end generate;
 
     u_DUT : entity work.AI_TRIGGER_CORE
-        generic map (EVENT_RATE_BIN_CHUNKS => EVENT_RATE_BIN_CHUNKS)
+        generic map (
+            EVENT_RATE_BIN_CHUNKS => EVENT_RATE_BIN_CHUNKS,
+            TRIGGER_FILTER_ENABLE => TRIGGER_FILTER_ENABLE
+        )
         port map (
             CLK_ADC        => CLK_ADC,
             CLK_CNN        => CLK_CNN,

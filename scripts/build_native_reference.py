@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse
 import hashlib
+import importlib.util
 import json
 import re
 import shutil
@@ -23,23 +24,44 @@ def calibration_values(filename, constant):
 
 
 GAIN_PPM = calibration_values('CNN_INPUT_GAIN_PKG.vhd', 'CNN_INPUT_GAIN_PPM')
-BASELINE_UV = calibration_values('CNN_INPUT_OFFSET_PKG.vhd', 'CNN_INPUT_OFFSET_UV')
-SCALE_SOURCE = (ROOT / 'HDL/rtl/CNN_INPUT_OFFSET_PKG.vhd').read_text()
-ADC_FULL_SCALE_UV_PP = int(re.search(r'CNN_ADC_FULL_SCALE_UV_PP\s*:.*?:=\s*([\d_]+)', SCALE_SOURCE).group(1).replace('_', ''))
 GAINS = GAIN_PPM / 1_000_000.0
-BASELINE_CODES = BASELINE_UV * 4096.0 / ADC_FULL_SCALE_UV_PP
+_FILTER_SPEC = importlib.util.spec_from_file_location(
+    'trigger_filter_reference', ROOT / 'scripts/trigger_filter_reference.py')
+TRIGGER_FILTER = importlib.util.module_from_spec(_FILTER_SPEC)
+_FILTER_SPEC.loader.exec_module(TRIGGER_FILTER)
 
 
 def normalized_to_adc(features):
-    """Encode normalized fixtures through the inverse four-channel calibration."""
+    """Encode normalized fixtures through the inverse four-channel gain."""
     values = np.asarray(features)
-    raw = np.rint(values.reshape(-1, 4) * 64 / GAINS + BASELINE_CODES)
+    raw = np.rint(values.reshape(-1, 4) * 64 / GAINS)
     return np.clip(raw, -2048, 2047).astype(np.int16).reshape(values.shape)
 
 
 def adc_to_normalized(raw):
     values = np.asarray(raw)
-    return ((values.reshape(-1, 4) - BASELINE_CODES) * GAINS / 64).reshape(values.shape)
+    return (values.reshape(-1, 4) * GAINS / 64).reshape(values.shape)
+
+
+def trigger_filter_case():
+    """Raw seeded stream (event data) and the CNN features after the Trigger Filter."""
+    raw = TRIGGER_FILTER.stimulus()
+    filtered = [TRIGGER_FILTER.filter_samples(raw[ch]) for ch in range(4)]
+    samples = len(raw[0])
+    words = [sum((raw[ch][4 * beat + s] & 0xfff) << (12 * (ch * 4 + s))
+                 for ch in range(8) for s in range(4)) for beat in range(samples // 4)]
+    codes = np.array([[filtered[ch][n] for ch in range(4)] for n in range(samples)])
+    return words, adc_to_normalized(codes.reshape(-1, 1024))
+
+
+def check_float32_quantization():
+    """The C++ harness reads float32 features; every ADC code must still land on the RTL code."""
+    codes = np.arange(-2048, 2048)[:, None]
+    rtl = np.clip(np.floor(codes * GAINS / 2 + .5), -511, 511)
+    harness = np.clip(np.floor((codes * GAINS / 64).astype(np.float32).astype(np.float64) * 32 + .5),
+                      -511, 511)
+    if not np.array_equal(rtl, harness):
+        raise SystemExit('float32 features would not reproduce the RTL CNN input codes')
 
 
 def sha(path):
@@ -68,6 +90,7 @@ def main():
     features = np.concatenate([baseline, x]).astype(np.float64)
     if not np.isfinite(features).all():
         parser.error('non-finite model input')
+    check_float32_quantization()
     output.mkdir(parents=True, exist_ok=True)
     # Preserve normalized fixture amplitude after the fixed input gain. The
     # golden model sees the exact ADC-representable samples after gain.
@@ -84,8 +107,7 @@ def main():
     shutil.copytree(firmware / 'weights', output / 'weights')
     harness = ROOT / 'scripts/native_reference.cpp'
     (output / 'calibration_reference.h').write_text(
-        'constexpr double calibration_gains[4] = {' + ','.join(format(v, '.17g') for v in GAINS) + '};\n' +
-        'constexpr double calibration_baselines[4] = {' + ','.join(format(v, '.17g') for v in BASELINE_CODES) + '};\n')
+        'constexpr double calibration_gains[4] = {' + ','.join(format(v, '.17g') for v in GAINS) + '};\n')
     command = ['g++', '-std=c++14', '-O2', '-Wno-unknown-pragmas',
                '-I'+str(output), '-I'+str(args.hls_include.resolve()), '-I'+str(firmware),
                str(firmware/'cnn_core.cpp'), str(harness), '-lgmp', '-o', str(output/'native_reference')]
@@ -99,7 +121,7 @@ def main():
     if len(words) != len(raw)*32 or len(scores) != len(raw):
         raise SystemExit('reference did not produce all windows')
     quantized = np.loadtxt(output/'adc_conversion.txt', dtype=np.int64)
-    proposed = np.clip(np.floor((np.arange(-2048, 2048)[None, :] - BASELINE_CODES[:, None]) * GAINS[:, None] / 2 + .5),
+    proposed = np.clip(np.floor(np.arange(-2048, 2048)[None, :] * GAINS[:, None] / 2 + .5),
                        -511, 511).astype(np.int64)
     if not np.array_equal(quantized, proposed.reshape(-1)):
         raise SystemExit('ADC conversion differs from native fixed-point reference')
@@ -125,17 +147,31 @@ def main():
             stream.write(f'{word:096x}\n')
     with (gated/'csim.log').open('w') as log:
         subprocess.run([str(output/'native_reference'),'1'],cwd=gated,stdout=log,stderr=subprocess.STDOUT,check=True)
+    # Trigger Filter case: the seeded raw stream is the event data; the CNN sees
+    # the exact integer-filtered continuous stream (scripts/trigger_filter_reference.py).
+    case = output/'filter'
+    case.mkdir()
+    filter_words, filter_features = trigger_filter_case()
+    filter_features.astype('<f4').tofile(case/'features.f32')
+    shutil.copytree(firmware/'weights', case/'weights')
+    (case/'adc.hex').write_text(''.join(f'{word:096x}\n' for word in filter_words))
+    with (case/'csim.log').open('w') as log:
+        subprocess.run([str(output/'native_reference'), str(len(filter_features))], cwd=case,
+                       stdout=log, stderr=subprocess.STDOUT, check=True)
+    (case/'reference.json').write_text(json.dumps({
+        'windows': len(filter_features), 'source': 'seeded synthetic raw ADC stream',
+        'trigger_filter': 'scripts/trigger_filter_reference.py (gateware adc_frontend_hpf e20c459)',
+        'cnn_input_gain_ppm': GAIN_PPM.tolist(), 'native_score_scale': 1024,
+        'files': {n: sha(case/n) for n in ['adc.hex', 'all_input.hex', 'all_expected.hex']}},
+        indent=2) + '\n')
     manifest = {'windows': len(raw), 'builtin_windows': 96, 'npz_windows': len(x),
                 'npz_sha256': sha(args.npz), 'baseline_sha256': sha(baseline_path),
                 'adc_scale': 64, 'cnn_input_gain': GAINS.tolist(),
                 'cnn_input_gain_ppm': GAIN_PPM.tolist(),
-                'cnn_input_baseline_uv': BASELINE_UV.tolist(),
-                'cnn_input_baseline_codes': BASELINE_CODES.tolist(),
-                'adc_full_scale_uv_pp': ADC_FULL_SCALE_UV_PP,
                 'native_score_scale': 1024, 'quantization_codes_checked': 4 * 4096,
                 'compile_command': command, 'harness_sha256': sha(harness),
                 'firmware': {str(p.relative_to(firmware)):sha(p) for p in sorted(firmware.rglob('*')) if p.is_file()},
-                'files': {n:sha(output/n) for n in ['adc.hex','all_input.hex','all_expected.hex','adc_conversion.txt','gated/adc.hex','gated/all_expected.hex']}}
+                'files': {n:sha(output/n) for n in ['adc.hex','all_input.hex','all_expected.hex','adc_conversion.txt','gated/adc.hex','gated/all_expected.hex','filter/adc.hex','filter/all_expected.hex']}}
     (output/'reference.json').write_text(json.dumps(manifest, indent=2)+'\n')
     print(f'PASS ADC-aware reference: {len(raw)} windows; 16384 native ADC conversions')
 

@@ -1,0 +1,31 @@
+{
+  "source_commit": "e450cb3fe28144d9a9821ef7775b0cec5775ad55",
+  "server_rtl_commit": "99167710ebfe8216ff0f4b148f8f98c5597e808c",
+  "commit_note": "e450cb3 changes only tests/test_native_reference.py after 9916771; RTL, scripts and benches are identical",
+  "ghdl_passed": 44,
+  "ghdl_failed": 0,
+  "new_ghdl_tests": [
+    "tb_trigger_filter",
+    "tb_multimode_trigger_filter"
+  ],
+  "python_tests_run": 127,
+  "python_failures": 0,
+  "python_errors": 0,
+  "python_skipped": 0,
+  "python_note": "AI_NATIVE_REFERENCE pointed at a local copy of the server reference.json and all_expected.hex, so the first-fixture score check also ran",
+  "bit_exact_filter_check": "tests/test_trigger_filter_reference.py runs tb_trigger_filter on the 4096-beat reference file with 0-code tolerance",
+  "fault_injection_checks": [
+    "trigger filter feedback history selection inverted: built-in vectors and reference file fail",
+    "trigger filter section 0 tap 16 changed by one LSB: reference file fails",
+    "trigger filter output saturation at 2046: reference file fails",
+    "raw delay one cycle short: built-in vectors fail",
+    "bypass leaking filtered data: built-in vectors fail",
+    "Hi-Lo fed raw instead of filtered data: multimode routing bench fails",
+    "gated CNN reader fed the raw ring plane: multimode routing bench fails",
+    "ring filtered plane written with raw data: multimode routing bench fails"
+  ],
+  "fault_injection_note": "Each change was applied to a working copy, the named bench failed, and the file was restored from a saved copy",
+  "known_test_gap": "Built-in tb_trigger_filter vectors do not detect one-LSB coefficient changes; the reference-file run does",
+  "sv_lint": "Verilator 5.046 lint of tests/tb_native_modes.sv and tests/tb_native_system.sv against a wrapper stub: no errors",
+  "gateware_crosscheck": "gateware_crosscheck.json, produced by gateware_crosscheck.py against gateware 7a4b81d"
+}

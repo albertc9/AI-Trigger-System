@@ -1,0 +1,91 @@
+{
+  "old_reference": "v4.2 server reference (gains 4421578/4475522/4417241/4400045 ppm, baselines -468/-14/1118/585 uV)",
+  "new_reference": "v4.3 server reference (gains 4837986/4972914/4869568/4791486 ppm, no baseline)",
+  "windows": 1096,
+  "cnn_input_codes_changed": 702396,
+  "cnn_input_codes_total": 1122304,
+  "cnn_input_max_abs_delta_lsb": 3,
+  "windows_with_score_change": 1078,
+  "score_change_mean": 0.0031934306569343066,
+  "score_change_max_abs": 2.494140625,
+  "thresholds": {
+    "0": {
+      "old_events": 324,
+      "new_events": 320,
+      "lost": 7,
+      "gained": 3,
+      "crossing_windows": [
+        {
+          "window": 98,
+          "old_score": 0.01953125,
+          "new_score": -0.0205078125
+        },
+        {
+          "window": 161,
+          "old_score": 0.0126953125,
+          "new_score": -0.126953125
+        },
+        {
+          "window": 237,
+          "old_score": -0.072265625,
+          "new_score": 0.033203125
+        },
+        {
+          "window": 281,
+          "old_score": -0.0400390625,
+          "new_score": 0.0087890625
+        },
+        {
+          "window": 289,
+          "old_score": 0.0703125,
+          "new_score": -0.0107421875
+        },
+        {
+          "window": 462,
+          "old_score": 0.0146484375,
+          "new_score": -0.0458984375
+        },
+        {
+          "window": 486,
+          "old_score": 0.0087890625,
+          "new_score": -0.1103515625
+        },
+        {
+          "window": 511,
+          "old_score": 0.0009765625,
+          "new_score": -0.0048828125
+        },
+        {
+          "window": 802,
+          "old_score": 0.1171875,
+          "new_score": -0.015625
+        },
+        {
+          "window": 885,
+          "old_score": -0.001953125,
+          "new_score": 0.0400390625
+        }
+      ]
+    },
+    "32": {
+      "old_events": 143,
+      "new_events": 142,
+      "lost": 1,
+      "gained": 0,
+      "crossing_windows": [
+        {
+          "window": 80,
+          "old_score": 2.5927734375,
+          "new_score": 1.5888671875
+        }
+      ]
+    },
+    "-32": {
+      "old_events": 1056,
+      "new_events": 1056,
+      "lost": 0,
+      "gained": 0,
+      "crossing_windows": []
+    }
+  }
+}

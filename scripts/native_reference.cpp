@@ -21,7 +21,7 @@ int main(int argc, char **argv) {
     for (unsigned channel = 0; channel < 4; ++channel) {
     for (int raw = -2048; raw <= 2047; ++raw) {
         waveform_x8_t word;
-        word[0] = (static_cast<double>(raw) - calibration_baselines[channel]) * calibration_gains[channel] / 64.0;
+        word[0] = static_cast<double>(raw) * calibration_gains[channel] / 64.0;
         ap_int<10> code = word[0].range(9, 0);
         conversion << code.to_int() << '\n';
     }

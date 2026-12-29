@@ -6,6 +6,8 @@
 -- CNN scores retain the wrapper's signed ap_fixed<21,11> payload in bits 20:0.
 -- Threshold snapshots retain the complete signed external word (unit 1/16).
 -- CNN_RESULT_ARBITER compares them through the system-owned numeric adapter.
+-- TRIGGER_FILTER sits at the CLK_ADC input: every trigger mode decides on the
+-- filtered channels 0..3, while the ring records the matching raw beats.
 -- =============================================================================
 
 library ieee;
@@ -15,7 +17,8 @@ use work.AI_TRIGGER_PKG.all;
 
 entity AI_TRIGGER_CORE is
     generic (
-        EVENT_RATE_BIN_CHUNKS : positive := EVENT_RATE_BIN_CHUNKS_1S
+        EVENT_RATE_BIN_CHUNKS : positive := EVENT_RATE_BIN_CHUNKS_1S;
+        TRIGGER_FILTER_ENABLE : boolean := true
     );
     port (
         CLK_ADC        : in  std_logic;
@@ -66,6 +69,15 @@ architecture structural of AI_TRIGGER_CORE is
     signal rst_adc : std_logic := '1';
     signal rst_cnn : std_logic := '1';
 
+    signal filter_data_str : std_logic;
+    signal raw_data4 : adc_data4_t;
+    signal trigger_data4 : adc_data4_t;
+    signal force_pipe : std_logic_vector(0 to TRIGGER_FILTER_LATENCY - 1) := (others => '0');
+    signal force_trigger_delayed : std_logic;
+    type mode_pipe_t is array (0 to TRIGGER_FILTER_LATENCY - 1) of std_logic_vector(3 downto 0);
+    signal mode_pipe : mode_pipe_t := (others => (others => '0'));
+    signal trigger_mode_delayed : std_logic_vector(3 downto 0);
+
     signal live_ai_enable : std_logic;
     signal live_lane_we : std_logic_vector(N_LANES - 1 downto 0);
     signal live_batch_data : std_logic_vector(LANE_FIFO_WRITE_WIDTH - 1 downto 0);
@@ -112,12 +124,41 @@ begin
     u_RST_CNN : entity work.RESET_SYNC
         port map (CLK => CLK_CNN, RST_ASYNC => RST, RST_SYNC => rst_cnn);
 
+    u_TRIGGER_FILTER : entity work.TRIGGER_FILTER
+        generic map (ENABLE => TRIGGER_FILTER_ENABLE)
+        port map (
+            CLK           => CLK_ADC,
+            RST           => rst_adc,
+            DATA_STR      => DATA_STR,
+            ADC_DATA4     => ADC_DATA4,
+            DATA_STR_OUT  => filter_data_str,
+            RAW_DATA4     => raw_data4,
+            TRIGGER_DATA4 => trigger_data4
+        );
+
+    -- External and mode requests keep their beat alignment through the filter
+    -- latency.  Reset clears in-flight external requests; the mode pipe keeps
+    -- shifting the live request during reset, so it is current at release.
+    process (CLK_ADC)
+    begin
+        if rising_edge(CLK_ADC) then
+            if rst_adc = '1' then
+                force_pipe <= (others => '0');
+            else
+                force_pipe <= FORCE_TRIGGER & force_pipe(0 to TRIGGER_FILTER_LATENCY - 2);
+            end if;
+            mode_pipe <= TRIGGER_MODE & mode_pipe(0 to TRIGGER_FILTER_LATENCY - 2);
+        end if;
+    end process;
+    force_trigger_delayed <= force_pipe(TRIGGER_FILTER_LATENCY - 1);
+    trigger_mode_delayed <= mode_pipe(TRIGGER_FILTER_LATENCY - 1);
+
     u_LIVE_DISTRIBUTOR : entity work.ADC_CHUNK_DISTRIBUTOR
         port map (
             CLK_ADC         => CLK_ADC,
             RST             => rst_adc,
-            DATA_STR        => DATA_STR,
-            ADC_DATA4       => ADC_DATA4,
+            DATA_STR        => filter_data_str,
+            ADC_DATA4       => trigger_data4,
             ENABLE          => live_ai_enable,
             LANE_BUSY       => lane_busy,
             LANE_WE         => live_lane_we,
@@ -210,10 +251,11 @@ begin
             CLK_CNN              => CLK_CNN,
             RST_ADC              => rst_adc,
             RST_CNN              => rst_cnn,
-            DATA_STR             => DATA_STR,
-            ADC_DATA4            => ADC_DATA4,
-            TRIGGER_MODE         => TRIGGER_MODE,
-            FORCE_TRIGGER        => FORCE_TRIGGER,
+            DATA_STR             => filter_data_str,
+            ADC_DATA4            => raw_data4,
+            TRIGGER_DATA4        => trigger_data4,
+            TRIGGER_MODE         => trigger_mode_delayed,
+            FORCE_TRIGGER        => force_trigger_delayed,
             CNN_THRESH           => CNN_THRESH,
             HL_THRESH            => HL_THRESH,
             HILO_WINDOW          => HILO_WINDOW,

@@ -6,7 +6,6 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use ieee.math_real.all;
 use work.CNN_INPUT_GAIN_PKG.all;
-use work.CNN_INPUT_OFFSET_PKG.all;
 
 package CNN_INPUT_CALIBRATION_PKG is
     subtype cnn_native_input_t is signed(9 downto 0);
@@ -17,11 +16,12 @@ end package;
 
 package body CNN_INPUT_CALIBRATION_PKG is
     -- These real-valued functions run ONLY while elaborating constants.
-    -- model=(raw-baseline)*gain/64; the native input has 5 fractional bits.
+    -- model=code*gain/64; the native input has 5 fractional bits. The input
+    -- is already high-pass filtered, so no fixed baseline is subtracted.
     function native_code(raw_code : integer; channel : natural) return integer is
         variable value : real;
     begin
-        value := cnn_apply_input_gain(cnn_subtract_input_offset(raw_code, channel), channel) / 2.0;
+        value := cnn_apply_input_gain(real(raw_code), channel) / 2.0;
         if value >= 511.0 then return 511; end if;
         if value <= -511.0 then return -511; end if;
         return integer(floor(value + 0.5)); -- AP_RND: ties toward +infinity
@@ -32,7 +32,7 @@ package body CNN_INPUT_CALIBRATION_PKG is
     begin
         -- Adapt the table range when calibration constants are changed.
         -- Defaults need 9 bits; unity gain needs 11. Full 12-bit coverage is
-        -- the fallback when the baseline lies outside the ADC range.
+        -- the fallback for gains below one.
         for bits in 2 to 11 loop
             saturated_outside := true;
             for ch in 0 to 3 loop

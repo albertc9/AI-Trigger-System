@@ -1,0 +1,14 @@
+{
+  "gateware_commit": "7a4b81db0f43618dec342d0fc02920125f03b177",
+  "gateware_hpf_source_commit": "e20c459b511a58bb9f1de146be25a9be277727ac",
+  "gateware_fixture_sha256": {
+    "input.hex": "9df933a03cab6bd45d5e0e965a7da23808a4c6470174bfa18aed61ae13324b3e",
+    "expected.hex": "390c9fa3b52031e72b6107574662d115c726da87d89f8556d1aaa0cf63c197d8"
+  },
+  "samples_per_channel": 16384,
+  "stimulus_identical": true,
+  "coefficients_identical": true,
+  "integer_filter_identical_ch0_3": true,
+  "max_code_error_vs_float_expected_ch0_3": 1,
+  "record_channels_pass_through": true
+}

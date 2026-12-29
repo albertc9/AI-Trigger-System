@@ -16,12 +16,12 @@ begin
         variable row : line;
         variable expected : integer;
         type integer_array_t is array (natural range <>) of integer;
-        -- Worked channel-zero examples with fractional baseline before gain.
+        -- Worked channel-zero examples: gain only, no baseline, saturation at +/-212.
         constant raw_codes : integer_array_t :=
-            (-2048, -1024, -233, -232, -231, -170, -169, -32, -5, -4, -3, -2, -1,
-             0, 1, 2, 3, 4, 5, 32, 169, 170, 231, 232, 233, 1024, 2047);
+            (-2048, -1024, -213, -212, -211, -170, -169, -32, -5, -4, -3, -2, -1,
+             0, 1, 2, 3, 4, 5, 32, 169, 170, 211, 212, 213, 1024, 2047);
         constant native_codes : integer_array_t :=
-            (-511, -511, -510, -508, -505, -371, -368, -65, -6, -4, -1, 1, 3, 5, 8, 10, 12, 14, 16, 76, 379, 381, 511, 511, 511, 511, 511);
+            (-511, -511, -511, -511, -510, -411, -409, -77, -12, -10, -7, -5, -2, 0, 2, 5, 7, 10, 12, 77, 409, 411, 510, 511, 511, 511, 511);
     begin
         for i in raw_codes'range loop
             assert signed(adc_to_axis16(std_logic_vector(to_signed(raw_codes(i), 12)))) =

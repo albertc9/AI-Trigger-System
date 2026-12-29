@@ -10,6 +10,7 @@ entity WAVEFORM_RING_BUFFER is
 
         DATA_STR        : in  std_logic;
         ADC_DATA4       : in  adc_data4_t;
+        TRIGGER_DATA4   : in  adc_data4_t;  -- Filtered Trigger Waveform, channels 0..3
 
         CHUNK_COMMIT    : out std_logic;
         COMMIT_CHUNK_ID : out chunk_id_t;
@@ -29,17 +30,22 @@ entity WAVEFORM_RING_BUFFER is
         RD_CHUNK_ID     : in  chunk_id_t;
         RD_BATCH_IDX    : in  integer range 0 to N_BATCHES - 1;
         RD_DATA         : out raw_adc_batch_t;
+        RD_TRIGGER_DATA : out raw_adc_batch_t;  -- filtered channels 0..3, others zero
         RD_VALID        : out std_logic;
         RD_HIT          : out std_logic
     );
 end entity WAVEFORM_RING_BUFFER;
 
 architecture rtl of WAVEFORM_RING_BUFFER is
+    constant TRIGGER_BATCH_WIDTH : integer := N_TRIGGER_CH * N_BATCH_S * 12;
+    subtype trigger_batch_t is std_logic_vector(TRIGGER_BATCH_WIDTH - 1 downto 0);
     type batch_mem_t is array (0 to WAVEFORM_RING_DEPTH * N_BATCHES - 1) of raw_adc_batch_t;
+    type trigger_mem_t is array (0 to WAVEFORM_RING_DEPTH * N_BATCHES - 1) of trigger_batch_t;
     type tag_mem_t is array (0 to WAVEFORM_RING_DEPTH - 1) of chunk_id_t;
     type valid_mem_t is array (0 to WAVEFORM_RING_DEPTH - 1) of std_logic;
 
     signal batch_mem : batch_mem_t := (others => (others => '0'));
+    signal trigger_mem : trigger_mem_t := (others => (others => '0'));
     signal tag_mem   : tag_mem_t := (others => (others => '0'));
     signal valid_mem : valid_mem_t := (others => '0');
 
@@ -53,6 +59,7 @@ architecture rtl of WAVEFORM_RING_BUFFER is
     signal commit_timestamp_r : timestamp_t := (others => '0');
     signal have_commit_r  : std_logic := '0';
     signal rd_data_r      : raw_adc_batch_t := (others => '0');
+    signal rd_trigger_r   : trigger_batch_t := (others => '0');
     signal rd_valid_r     : std_logic := '0';
     signal rd_hit_r       : std_logic := '0';
 
@@ -60,6 +67,18 @@ architecture rtl of WAVEFORM_RING_BUFFER is
         variable packed : raw_adc_batch_t := (others => '0');
     begin
         for ch in 0 to N_CH - 1 loop
+            for s in 0 to N_BATCH_S - 1 loop
+                packed((ch * N_BATCH_S + s) * 12 + 11 downto
+                       (ch * N_BATCH_S + s) * 12) := d(ch)(s);
+            end loop;
+        end loop;
+        return packed;
+    end function;
+
+    function pack_trigger_batch(d : adc_data4_t) return trigger_batch_t is
+        variable packed : trigger_batch_t := (others => '0');
+    begin
+        for ch in 0 to N_TRIGGER_CH - 1 loop
             for s in 0 to N_BATCH_S - 1 loop
                 packed((ch * N_BATCH_S + s) * 12 + 11 downto
                        (ch * N_BATCH_S + s) * 12) := d(ch)(s);
@@ -93,6 +112,7 @@ begin
                 rd_valid_r     <= '0';
                 rd_hit_r       <= '0';
                 rd_data_r      <= (others => '0');
+                rd_trigger_r   <= (others => '0');
             else
                 commit_r   <= '0';
                 rd_valid_r <= '0';
@@ -101,6 +121,7 @@ begin
                 if DATA_STR = '1' then
                     wr_addr := wr_slot * N_BATCHES + batch_cnt;
                     batch_mem(wr_addr) <= pack_adc_batch(ADC_DATA4);
+                    trigger_mem(wr_addr) <= pack_trigger_batch(TRIGGER_DATA4);
 
                     if batch_cnt = 0 then
                         valid_mem(wr_slot) <= '0';
@@ -130,6 +151,7 @@ begin
                     rd_slot := ring_slot(RD_CHUNK_ID);
                     rd_addr := rd_slot * N_BATCHES + RD_BATCH_IDX;
                     rd_data_r  <= batch_mem(rd_addr);
+                    rd_trigger_r <= trigger_mem(rd_addr);
                     rd_valid_r <= '1';
                     if valid_mem(rd_slot) = '1' and tag_mem(rd_slot) = RD_CHUNK_ID then
                         rd_hit_r <= '1';
@@ -192,6 +214,7 @@ begin
     WRITE_BEAT_OFFSET <= to_unsigned(batch_cnt, BEAT_OFFSET_WIDTH);
     WRITE_TIMESTAMP   <= chunk_timestamp;
     RD_DATA         <= rd_data_r;
+    RD_TRIGGER_DATA <= (RAW_ADC_BATCH_WIDTH - 1 downto TRIGGER_BATCH_WIDTH => '0') & rd_trigger_r;
     RD_VALID        <= rd_valid_r;
     RD_HIT          <= rd_hit_r;
 end architecture rtl;

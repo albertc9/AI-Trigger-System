@@ -15,7 +15,8 @@ entity MULTIMODE_EVENT_PATH is
         RST_ADC              : in  std_logic;
         RST_CNN              : in  std_logic;
         DATA_STR             : in  std_logic;
-        ADC_DATA4            : in  adc_data4_t;
+        ADC_DATA4            : in  adc_data4_t;  -- raw beats, recorded unchanged
+        TRIGGER_DATA4        : in  adc_data4_t;  -- Filtered Trigger Waveform, channels 0..3
 
         TRIGGER_MODE         : in  std_logic_vector(3 downto 0);
         FORCE_TRIGGER        : in  std_logic;
@@ -83,6 +84,7 @@ architecture structural of MULTIMODE_EVENT_PATH is
     signal shared_rd_chunk : chunk_id_t;
     signal shared_rd_idx : integer range 0 to N_BATCHES - 1;
     signal shared_rd_data : raw_adc_batch_t;
+    signal shared_rd_trigger_data : raw_adc_batch_t;
     signal shared_rd_valid, shared_rd_hit : std_logic;
 
     signal housekeeping_valid, housekeeping_ready : std_logic;
@@ -164,6 +166,7 @@ begin
             RST                  => RST_ADC,
             DATA_STR             => DATA_STR,
             ADC_DATA4            => ADC_DATA4,
+            TRIGGER_DATA4        => TRIGGER_DATA4,
             CHUNK_COMMIT         => chunk_commit,
             COMMIT_CHUNK_ID      => commit_chunk_id,
             COMMIT_TIMESTAMP     => commit_timestamp,
@@ -179,6 +182,7 @@ begin
             RD_CHUNK_ID          => shared_rd_chunk,
             RD_BATCH_IDX         => shared_rd_idx,
             RD_DATA              => shared_rd_data,
+            RD_TRIGGER_DATA      => shared_rd_trigger_data,
             RD_VALID             => shared_rd_valid,
             RD_HIT               => shared_rd_hit
         );
@@ -232,7 +236,7 @@ begin
             MODE_START        => mode_start,
             ENABLE            => hl_adapter_enable,
             DATA_STR          => DATA_STR,
-            ADC_DATA4         => ADC_DATA4,
+            ADC_DATA4         => TRIGGER_DATA4,
             WRITE_CHUNK_ID    => write_chunk_id,
             WRITE_BEAT_OFFSET => write_beat_offset,
             WRITE_TIMESTAMP   => write_timestamp,
@@ -293,7 +297,7 @@ begin
             RB_RD_EN             => gated_rd_en,
             RB_RD_CHUNK_ID       => gated_rd_chunk,
             RB_RD_BATCH_IDX      => gated_rd_idx,
-            RB_RD_DATA           => shared_rd_data,
+            RB_RD_DATA           => shared_rd_trigger_data,
             RB_RD_VALID          => gated_rd_valid,
             RB_RD_HIT            => gated_rd_hit,
             LANE_WE              => GATED_LANE_WE,

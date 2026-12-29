@@ -95,7 +95,7 @@ def build_tcl(args: argparse.Namespace, repo_root: Path, project: Path) -> str:
     lines.append(f"cd {tcl_quote(repo_root)}")
     if getattr(args, "isolated_output", None):
         lines.extend([
-            f"create_project ai_trigger_scan {tcl_quote(project.parent)} -part xcku5p-ffvb676-2-e -force",
+            f"create_project ai_trigger_scan {tcl_quote(project.parent)} -part xcku5p-ffvb676-3-e -force",
             "set_property target_language VHDL [current_project]",
             "set_property simulator_language Mixed [current_project]",
             "set_property XPM_LIBRARIES {XPM_CDC XPM_MEMORY XPM_FIFO} [current_project]",

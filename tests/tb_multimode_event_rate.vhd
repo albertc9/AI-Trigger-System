@@ -43,7 +43,7 @@ begin
         generic map (EVENT_RATE_BIN_CHUNKS => BIN_CHUNKS)
         port map (
             CLK_ADC => clk, CLK_CNN => clk, RST_ADC => rst, RST_CNN => rst,
-            DATA_STR => data_str, ADC_DATA4 => adc_data4,
+            DATA_STR => data_str, ADC_DATA4 => adc_data4, TRIGGER_DATA4 => adc_data4,
             TRIGGER_MODE => trigger_mode,
             FORCE_TRIGGER => '0', CNN_THRESH => (others => '0'),
             HL_THRESH => std_logic_vector(to_signed(100, 12)),

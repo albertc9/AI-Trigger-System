@@ -63,7 +63,7 @@ begin
 
     u_ring : entity work.WAVEFORM_RING_BUFFER
         port map (
-            CLK => clk, RST => rst, DATA_STR => data_str, ADC_DATA4 => adc_data4,
+            CLK => clk, RST => rst, DATA_STR => data_str, ADC_DATA4 => adc_data4, TRIGGER_DATA4 => adc_data4,
             CHUNK_COMMIT => open, COMMIT_CHUNK_ID => open, COMMIT_TIMESTAMP => open,
             WRITE_CHUNK_ID => open, WRITE_BEAT_OFFSET => open, WRITE_TIMESTAMP => open,
             CHECK_START_CHUNK_ID => check_start_chunk_id,

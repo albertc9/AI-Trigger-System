@@ -188,6 +188,21 @@ class OocFlowChecks(unittest.TestCase):
         for port in ("EVENT_RATE_COUNT*", "EVENT_RATE_WINDOW_SEC*", "EVENT_RATE_HIGH"):
             self.assertIn(port, adc_output_delay)
 
+    def test_vivado_flows_target_the_board_speed_grade(self) -> None:
+        board_part = "xcku5p-ffvb676-3-e"
+        for path in (
+            "scripts/vivado_ooc_build.tcl",
+            "scripts/run_vivado_build.py",
+            "scripts/run_native_sim.py",
+            "scripts/run_vivado_sim.py",
+            "scripts/package_delivery.py",
+            "AI_Trigger_System/AI_Trigger_System.xpr",
+        ):
+            with self.subTest(path=path):
+                source = read(path)
+                self.assertIn(board_part, source)
+                self.assertNotRegex(source, r"xcku5p-ffvb676-[12]-e")
+
     def test_daq_top_has_only_adc_and_cnn_clocks(self) -> None:
         xdc = read("HDL/constraints/ai_trigger_ooc.xdc")
         top = read("HDL/rtl/AI_TRIGGER_TOP.vhd")
