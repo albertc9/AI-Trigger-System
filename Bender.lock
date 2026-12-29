@@ -3,13 +3,13 @@ packages:
     revision: null
     version: null
     source:
-      Path: /Users/albert/Library/Mobile Documents/com~apple~CloudDocs/Works/UC_Irvine_Group/CNN-Core-Generator
+      Path: /Users/albert/Works/UC_Irvine_Group/CNN-Core-Generator
     dependencies: []
   cnn-core-wrapper:
     revision: null
     version: null
     source:
-      Path: /Users/albert/Library/Mobile Documents/com~apple~CloudDocs/Works/UC_Irvine_Group/CNN-Core-Wrapper
+      Path: /Users/albert/Works/UC_Irvine_Group/CNN-Core-Wrapper
     dependencies:
     - cnn-core
   hilo-trigger:
