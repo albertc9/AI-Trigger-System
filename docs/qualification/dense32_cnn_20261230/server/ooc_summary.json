@@ -1,0 +1,244 @@
+{
+  "status": "routed OOC, both builds meet timing",
+  "server_root": "/home/work1/Works/ait-v44-20261230",
+  "vivado": "vivado v2023.2 (64-bit)",
+  "part": "xcku5p-ffvb676-3-e",
+  "clocks_mhz": {
+    "v4_4_250_200": [
+      250,
+      200
+    ],
+    "v4_4_260_195": [
+      260,
+      195
+    ]
+  },
+  "runs": {
+    "v4_4_250_200": {
+      "source_commit": "d89d7b0",
+      "wns_ns": 0.245,
+      "tns_ns": 0.0,
+      "whs_ns": 0.017,
+      "ths_ns": 0.0,
+      "per_clock": {
+        "CLK_ADC": {
+          "wns_ns": 0.245,
+          "whs_ns": 0.041
+        },
+        "CLK_CNN": {
+          "wns_ns": 0.396,
+          "whs_ns": 0.017
+        }
+      },
+      "worst_setup": {
+        "CLK_ADC": {
+          "source": "u_CORE/u_MULTIMODE_PATH/u_RECORDER/active_request_r_reg[start_address][beat_offset][4]/C",
+          "destination": "u_CORE/u_MULTIMODE_PATH/u_GATED_READER/rb_rd_chunk_id_r_reg[3]/CE"
+        },
+        "CLK_CNN": {
+          "source": "u_CORE/gen_lanes[0].u_LANE/u_WRAPPER/cnn_core_inst/phara_pool_aligned_hybrid_p8_scheduled_cl_U0/trunc_ln1043_reg_22409_pp0_iter1_reg_reg[1]/C",
+          "destination": "u_CORE/gen_lanes[0].u_LANE/u_WRAPPER/cnn_core_inst/phara_pool_aligned_hybrid_p8_scheduled_cl_U0/phara_y1_5f_f4_5f_sum7_reg_22829_reg[17]/D"
+        }
+      },
+      "clb_luts": 94995,
+      "clb_registers": 100495,
+      "block_ram_tiles": 69.0,
+      "uram": 9,
+      "dsps": 948,
+      "methodology_rules": {
+        "XDCH-2": 904,
+        "CLKC-53": 1
+      },
+      "drc_rules": {
+        "DPIP-2": 721,
+        "DPOP-3": 420,
+        "DPOP-4": 930,
+        "RTSTAT-10": 1
+      },
+      "cdc_rows": [
+        "Warning CLK_CNN CLK_ADC No Common Primary Clock Asynch Clock Groups 74 74 0 0 0",
+        "Warning input port clock CLK_ADC No Common Primary Clock False Path 1 1 0 0 0",
+        "Warning CLK_ADC CLK_CNN No Common Primary Clock Asynch Clock Groups 185 185 0 0 0",
+        "Warning input port clock CLK_CNN No Common Primary Clock False Path 1 1 0 0 0"
+      ],
+      "routing_errors": 0,
+      "log_error_lines": 0,
+      "log_critical_warning_lines": 0,
+      "default_activity_total_power_w": 7.598,
+      "trigger_filter": {
+        "total_luts": 30753,
+        "logic_luts": 30082,
+        "lutrams": 0,
+        "srls": 671,
+        "ffs": 35659,
+        "ramb36": 0,
+        "ramb18": 0,
+        "uram": 0,
+        "dsps": 656
+      },
+      "waveform_ring": {
+        "total_luts": 283,
+        "logic_luts": 223,
+        "lutrams": 60,
+        "srls": 0,
+        "ffs": 160,
+        "ramb36": 0,
+        "ramb18": 0,
+        "uram": 9,
+        "dsps": 0
+      },
+      "cnn_core_inst": [
+        {
+          "total_luts": 29314,
+          "logic_luts": 27886,
+          "lutrams": 1130,
+          "srls": 298,
+          "ffs": 30546,
+          "ramb36": 20,
+          "ramb18": 4,
+          "uram": 0,
+          "dsps": 146
+        },
+        {
+          "total_luts": 29308,
+          "logic_luts": 27880,
+          "lutrams": 1130,
+          "srls": 298,
+          "ffs": 30547,
+          "ramb36": 20,
+          "ramb18": 4,
+          "uram": 0,
+          "dsps": 146
+        }
+      ]
+    },
+    "v4_4_260_195": {
+      "source_commit": "d89d7b0",
+      "wns_ns": 0.165,
+      "tns_ns": 0.0,
+      "whs_ns": 0.003,
+      "ths_ns": 0.0,
+      "per_clock": {
+        "CLK_ADC": {
+          "wns_ns": 0.165,
+          "whs_ns": 0.041
+        },
+        "CLK_CNN": {
+          "wns_ns": 0.663,
+          "whs_ns": 0.003
+        }
+      },
+      "worst_setup": {
+        "CLK_ADC": {
+          "source": "u_CORE/u_MULTIMODE_PATH/u_RECORDER/active_request_r_reg[start_address][beat_offset][5]/C",
+          "destination": "u_CORE/u_MULTIMODE_PATH/u_GATED_READER/rb_rd_chunk_id_r_reg[2]/CE"
+        },
+        "CLK_CNN": {
+          "source": "u_CORE/gen_lanes[0].u_LANE/u_WRAPPER/cnn_core_inst/interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0/shared97_reg_25954_reg[6]/C",
+          "destination": "u_CORE/gen_lanes[0].u_LANE/u_WRAPPER/cnn_core_inst/interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0/add_ln111_2_reg_26373_reg[6]/D"
+        }
+      },
+      "clb_luts": 94985,
+      "clb_registers": 100090,
+      "block_ram_tiles": 69.0,
+      "uram": 9,
+      "dsps": 948,
+      "methodology_rules": {
+        "XDCH-2": 904,
+        "CLKC-53": 1
+      },
+      "drc_rules": {
+        "DPIP-2": 716,
+        "DPOP-3": 420,
+        "DPOP-4": 930,
+        "RTSTAT-10": 1
+      },
+      "cdc_rows": [
+        "Warning CLK_CNN CLK_ADC No Common Primary Clock Asynch Clock Groups 74 74 0 0 0",
+        "Warning input port clock CLK_ADC No Common Primary Clock False Path 1 1 0 0 0",
+        "Warning CLK_ADC CLK_CNN No Common Primary Clock Asynch Clock Groups 185 185 0 0 0",
+        "Warning input port clock CLK_CNN No Common Primary Clock False Path 1 1 0 0 0"
+      ],
+      "routing_errors": 0,
+      "log_error_lines": 0,
+      "log_critical_warning_lines": 0,
+      "default_activity_total_power_w": 7.548,
+      "trigger_filter": {
+        "total_luts": 30751,
+        "logic_luts": 30080,
+        "lutrams": 0,
+        "srls": 671,
+        "ffs": 35254,
+        "ramb36": 0,
+        "ramb18": 0,
+        "uram": 0,
+        "dsps": 656
+      },
+      "waveform_ring": {
+        "total_luts": 284,
+        "logic_luts": 224,
+        "lutrams": 60,
+        "srls": 0,
+        "ffs": 160,
+        "ramb36": 0,
+        "ramb18": 0,
+        "uram": 9,
+        "dsps": 0
+      },
+      "cnn_core_inst": [
+        {
+          "total_luts": 29302,
+          "logic_luts": 27874,
+          "lutrams": 1130,
+          "srls": 298,
+          "ffs": 30546,
+          "ramb36": 20,
+          "ramb18": 4,
+          "uram": 0,
+          "dsps": 146
+        },
+        {
+          "total_luts": 29305,
+          "logic_luts": 27877,
+          "lutrams": 1130,
+          "srls": 298,
+          "ffs": 30547,
+          "ramb36": 20,
+          "ramb18": 4,
+          "uram": 0,
+          "dsps": 146
+        }
+      ]
+    }
+  },
+  "baseline_v4_3_250_200": {
+    "source_commit": "9916771",
+    "wns_ns": 0.091,
+    "whs_ns": 0.003,
+    "per_clock": {
+      "CLK_ADC": {
+        "wns_ns": 0.091,
+        "whs_ns": 0.04
+      },
+      "CLK_CNN": {
+        "wns_ns": 0.263,
+        "whs_ns": 0.003
+      }
+    },
+    "clb_luts": 106155,
+    "clb_registers": 87418,
+    "block_ram_tiles": 25.0,
+    "uram": 9,
+    "dsps": 720,
+    "default_activity_total_power_w": 7.828
+  },
+  "delta_v4_4_minus_v4_3_250_200": {
+    "clb_luts": -11160,
+    "clb_registers": 13077,
+    "block_ram_tiles": 44.0,
+    "uram": 0,
+    "dsps": 228
+  },
+  "cdc_rows_identical_to_v4_3": true,
+  "methodology_rules_identical_to_v4_3": false
+}

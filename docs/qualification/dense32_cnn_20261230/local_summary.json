@@ -1,0 +1,22 @@
+{
+  "source_commit": "5c48f68",
+  "server_rtl_commit": "d89d7b0",
+  "commit_note": "5c48f68 changes only the negative threshold case, the pinned first-fixture score and a delivery README sentence after d89d7b0; RTL and benches are identical",
+  "cnn_core_generator": "f3dc62d (5.0.0)",
+  "cnn_core_wrapper": "ad39dfc RTL (7.0.0)",
+  "ghdl_passed": 44,
+  "ghdl_failed": 0,
+  "python_tests_run": 127,
+  "python_failures": 0,
+  "python_errors": 0,
+  "python_skipped": 0,
+  "python_note": "AI_NATIVE_REFERENCE pointed at a local copy of the server reference.json and all_expected.hex, so the first-fixture score check also ran",
+  "red_before_green": "The 12-bit score tests failed against the 21-bit RTL constants before the format change",
+  "score_cross_check": {
+    "threshold": 8.9375,
+    "note": "1,000 supplied windows, 500 signal and 500 noise; accepted when score > threshold. This checks the implementation, not the model quality.",
+    "packaged_scores": {"signal": 87, "noise": 0},
+    "wrapper_reference_direct_input": {"signal": 87, "noise": 0, "decisions_different_from_packaged": 2},
+    "system_reference_adc_codes_and_gains": {"signal": 88, "noise": 0, "decisions_different_from_packaged": 1, "largest_score_difference": 0.5625}
+  }
+}
