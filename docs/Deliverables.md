@@ -239,7 +239,7 @@ up from 0 again. The bin length is the `AI_TRIGGER_TOP` generic
 
 ## How to test?
 
-The native score is signed bits 20:0 divided by 1024, with the upper eleven
+The native score is signed bits 11:0 divided by 16, with the upper twenty
 output bits zero. External thresholds use the complete signed 32-bit word
 divided by 16, independent of the CNN IP. Their range is -134217728 through
 134217727.9375, with a step of 0.0625. The comparison is strictly greater than:
@@ -252,9 +252,10 @@ encodings must be migrated; native score data itself is unchanged.
 | --- | --- | ---: | ---: |
 | Select positive scores | `32'h00000000` | 0 | 0 |
 | Example positive threshold | `32'h00000010` | 16 | 1 |
-| Suppress every current native score | `32'h00004000` | 16384 | 1024 |
-| Native lower bound (equality does not trigger) | `32'hFFFFC000` | -16384 | -1024 |
-| Accept every current native score | `32'hFFFFBFFF` | -16385 | -1024.0625 |
+| 1 Hz noise rate of the current model | `32'h0000008F` | 143 | 8.9375 |
+| Suppress every current native score | `32'h00000800` | 2048 | 128 |
+| Native lower bound (equality does not trigger) | `32'hFFFFF800` | -2048 | -128 |
+| Accept every current native score | `32'hFFFFF7FF` | -2049 | -128.0625 |
 
 Inside the system, the Trigger Filter output of channel `ch` is converted with
 `q = clamp(round(filtered * gain[ch] / 2), -511, 511)` and sign-extended into

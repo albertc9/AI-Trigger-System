@@ -12,7 +12,7 @@ module tb_native_modes #(
     reg [383:0] waveform [0:191];
     reg [383:0] stimulus [0:383];
     bit filtered_case=0;
-    integer filtered_anchor=0;
+    integer filtered_anchor=0, gated_score;
     reg [31:0] expected [0:0];
     wire event_valid, event_last, event_loss, score_valid;
     wire [383:0] event_data;
@@ -142,9 +142,10 @@ module tb_native_modes #(
             if ($isunknown(waveform[i])) $fatal(1,"missing gated ADC reference %0d",i);
         run_mode(0); run_mode(1); run_mode(3); run_mode(4);
         // Bracket the independently generated gated score using adjacent
-        // external threshold words. Conversion from score /1024 to /16 is 64.
-        run_mode(4, ($signed(expected[0])-1) >>> 6, 1);
-        run_mode(4, (($signed(expected[0])-1) >>> 6)+1, 0);
+        // external threshold words. Score and threshold have the same 1/16 unit.
+        gated_score = $signed(expected[0][11:0]);
+        run_mode(4, gated_score-1, 1);
+        run_mode(4, gated_score, 0);
         // Switch from gated AI to Capture-All without resetting waveform
         // history; the request applies only at the next complete chunk.
         @(negedge clk_adc); mode=0; expected_beats=0; event_beats=0; score_count=0;

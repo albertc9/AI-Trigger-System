@@ -79,10 +79,10 @@ class DeliveryPackageTest(unittest.TestCase):
             self.assertIn("hilo-trigger revision: " + HILO_REVISION, version)
             self.assertIn("Hi-Lo windows: unsigned 8-bit accepted-sample counts", version)
             self.assertIn("CNN lanes: 2", version)
-            self.assertIn("Score format: signed low 21 bits / 1024", version)
-            self.assertIn("The native score is signed bits 20:0 divided by 1024", readme)
-            self.assertIn("| Suppress every current native score | `32'h00004000` | 16384 | 1024 |", readme)
-            self.assertIn("| Accept every current native score | `32'hFFFFBFFF` | -16385 | -1024.0625 |", readme)
+            self.assertIn("Score format: signed low 12 bits / 16", version)
+            self.assertIn("The native score is signed bits 11:0 divided by 16", readme)
+            self.assertIn("| Suppress every current native score | `32'h00000800` | 2048 | 128 |", readme)
+            self.assertIn("| Accept every current native score | `32'hFFFFF7FF` | -2049 | -128.0625 |", readme)
             self.assertIn("ADC input: raw samples; remove any upstream high-pass filter", version)
             self.assertIn("Trigger filter: TRIGGER_FILTER on channels 0..3, bit-exact port of "
                           "gateware adc_frontend_hpf e20c459, latency 17 CLK_ADC cycles", version)
@@ -112,7 +112,7 @@ class DeliveryPackageTest(unittest.TestCase):
             native_assets = list((package / "rtl/cnn-core").glob("*.vh"))
             native_roms = list((package / "rtl/cnn-core").glob("*.dat"))
             self.assertEqual(len(native_assets), 3)
-            self.assertEqual(len(native_roms), 1)
+            self.assertEqual(len(native_roms), 8)
             for asset in native_assets + native_roms:
                 self.assertIn(asset.name, add_files)
             self.assertTrue((package / "SHA256SUMS").is_file())

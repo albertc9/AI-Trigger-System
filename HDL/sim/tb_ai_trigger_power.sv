@@ -47,7 +47,7 @@ module tb_ai_trigger_power;
         input reg [31:0] native_score,
         input reg [31:0] external_threshold
     );
-        qualifies = ($itor($signed(native_score[20:0])) / 512.0) >
+        qualifies = ($itor($signed(native_score[11:0])) / 16.0) >
                     ($itor($signed(external_threshold)) / 16.0);
     endfunction
 

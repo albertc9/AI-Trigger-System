@@ -21,8 +21,8 @@
 //   channels while the CNN trigger still uses only ch0..ch3.
 //
 // Score decoding follows cnn-core-wrapper/hw/sim/tb_stream.sv:
-//   float_score = $signed(CNN_OUT_DATA[20:0]) / 512.0
-// The core output is ap_fixed<21,12>, byte-aligned into a 32-bit TDATA word.
+//   float_score = $signed(CNN_OUT_DATA[11:0]) / 16.0
+// The core output is ap_fixed<12,8>, zero-padded into a 32-bit word.
 // The current full-system validation point uses SCORE_THRESHOLD=0.0, so the
 // matching CNN_THRESH default is 22'sd0.
 //
@@ -656,8 +656,8 @@ module tb_AI_TRIGGER_TOP;
 
                     latency_cycles = $rtoi((t_end - t_start) / CLK_CNN_PERIOD);
 
-                    // Decode score: ap_fixed<21,12>, byte-aligned in [20:0].
-                    out_float  = $itor($signed(cnn_out_data[20:0])) / 512.0;
+                    // Decode score: ap_fixed<12,8> in [11:0].
+                    out_float  = $itor($signed(cnn_out_data[11:0])) / 16.0;
                     prediction = (out_float > score_threshold) ? 1 : 0;
                     if (trigger_mode == 4'b0010) begin
                         label_val  = labels[sample_id_int];

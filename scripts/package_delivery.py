@@ -15,6 +15,11 @@ import subprocess
 import sys
 import zipfile
 
+try:
+    from .native_score import SCALE, WIDTH
+except ImportError:
+    from native_score import SCALE, WIDTH
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_PREFIX = "ai-trigger-daq"
@@ -185,11 +190,6 @@ def write_add_files_tcl(package_dir: Path, rtl_paths: list[Path]) -> None:
     (script_dir / "add_files.tcl").write_text("\n".join(lines), encoding="utf-8")
 
 
-def native_score_fraction_bits() -> int:
-    pkg = (ROOT / "HDL" / "rtl" / "AI_TRIGGER_PKG.vhd").read_text(encoding="utf-8")
-    return int(re.search(r"CNN_SCORE_FRAC_BITS\s*:\s*natural\s*:=\s*(\d+)", pkg).group(1))
-
-
 def trigger_input_lines() -> list[str]:
     rtl = ROOT / "HDL" / "rtl"
     latency = re.search(r"TRIGGER_FILTER_LATENCY\s*:\s*positive\s*:=\s*(\d+)",
@@ -232,7 +232,7 @@ def write_version(package_dir: Path, version: str) -> None:
             "CNN lanes: 2",
             "CNN input: 32 x 512-bit transfers per 256 x 4 window",
             *trigger_input_lines(),
-            "Score format: signed low 21 bits / " + str(2 ** native_score_fraction_bits()),
+            f"Score format: signed low {WIDTH} bits / {SCALE}",
             "CNN_THRESH format: signed 32-bit two's-complement / 16 (step 0.0625)",
             "",
         ]

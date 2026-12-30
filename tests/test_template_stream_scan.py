@@ -35,7 +35,7 @@ class TemplateStreamScanTest(unittest.TestCase):
             source.write_text("x-axis,1\nsecond,Volt\n" + "\n".join(
                 f"{i * 1e-9:.12e},0" for i in range(256)) + "\n")
             case = scope.prepare_scope_csv(source, root / "out", .8, schedule="stream")
-            (case / "scores.csv").write_text("sample_id,hex_out,float_out\n0,0x001fff80,-.25\n")
+            (case / "scores.csv").write_text("sample_id,hex_out,float_out\n0,0x00000ffc,-.25\n")
             (case / "events.csv").write_text("event_index,event_chunk_id\n")
             (case / "simulate.log").write_text(
                 "Results received: 1\nEvents saved: 0\n"

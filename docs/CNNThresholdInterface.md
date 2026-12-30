@@ -34,19 +34,21 @@ silently round a requested real value because its input is already an integer.
 
 ## Native score adaptation
 
-The amphp CNN returns signed bits `[20:0]` in a 32-bit container, with eleven
-zero padding bits. Its native `ap_fixed<21,11>` score unit is 1/1024 and its
-representable range is -1024 through 1023.9990234375. The external threshold
-encoding remains independent of the generated model's binary point.
+The CNN returns signed bits `[11:0]` in a 32-bit container, with twenty zero
+padding bits. Its native `ap_fixed<12,8>` score unit is 1/16 and its
+representable range is -128 through 127.9375; the model saturates at these
+limits. The external threshold encoding remains independent of the generated
+model's binary point, although both units are 1/16 for this model.
 
 `AI_TRIGGER_PKG.cnn_score_above_threshold` owns the conversion used by both
 `CNN_RESULT_ARBITER` and `TRIGGER_DECISION`. It sign-extends both operands and
-shifts the external threshold left by six before a strict signed comparison.
-The 38-bit comparison preserves the complete external range. There is no
-multiplier, rounding, saturation, wraparound, or extra transaction latency.
+shifts the external threshold left by the difference in fraction bits, which is
+zero for this model, before a strict signed comparison. The comparison
+preserves the complete external range. There is no multiplier, rounding,
+saturation, wraparound, or extra transaction latency.
 
-A threshold below -1024 accepts every representable native score; a threshold
-at or above 1024 rejects every representable native score. At exactly -1024,
+A threshold below -128 accepts every representable native score; a threshold
+at or above 127.9375 rejects every representable native score. At exactly -128,
 an equal native score is still rejected. These are mathematical comparisons,
 not special encodings. Backpressure, capacity loss, and Trigger Mode selection
 retain their existing behavior.

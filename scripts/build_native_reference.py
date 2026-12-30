@@ -25,10 +25,17 @@ def calibration_values(filename, constant):
 
 GAIN_PPM = calibration_values('CNN_INPUT_GAIN_PKG.vhd', 'CNN_INPUT_GAIN_PPM')
 GAINS = GAIN_PPM / 1_000_000.0
-_FILTER_SPEC = importlib.util.spec_from_file_location(
-    'trigger_filter_reference', ROOT / 'scripts/trigger_filter_reference.py')
-TRIGGER_FILTER = importlib.util.module_from_spec(_FILTER_SPEC)
-_FILTER_SPEC.loader.exec_module(TRIGGER_FILTER)
+
+
+def load_script(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / f'scripts/{name}.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+TRIGGER_FILTER = load_script('trigger_filter_reference')
+NATIVE_SCORE = load_script('native_score')
 
 
 def normalized_to_adc(features):
@@ -107,7 +114,8 @@ def main():
     shutil.copytree(firmware / 'weights', output / 'weights')
     harness = ROOT / 'scripts/native_reference.cpp'
     (output / 'calibration_reference.h').write_text(
-        'constexpr double calibration_gains[4] = {' + ','.join(format(v, '.17g') for v in GAINS) + '};\n')
+        'constexpr double calibration_gains[4] = {' + ','.join(format(v, '.17g') for v in GAINS) + '};\n'
+        f'constexpr int score_width = {NATIVE_SCORE.WIDTH};\n')
     command = ['g++', '-std=c++14', '-O2', '-Wno-unknown-pragmas',
                '-I'+str(output), '-I'+str(args.hls_include.resolve()), '-I'+str(firmware),
                str(firmware/'cnn_core.cpp'), str(harness), '-lgmp', '-o', str(output/'native_reference')]
@@ -161,14 +169,14 @@ def main():
     (case/'reference.json').write_text(json.dumps({
         'windows': len(filter_features), 'source': 'seeded synthetic raw ADC stream',
         'trigger_filter': 'scripts/trigger_filter_reference.py (gateware adc_frontend_hpf e20c459)',
-        'cnn_input_gain_ppm': GAIN_PPM.tolist(), 'native_score_scale': 1024,
+        'cnn_input_gain_ppm': GAIN_PPM.tolist(), 'native_score_scale': NATIVE_SCORE.SCALE,
         'files': {n: sha(case/n) for n in ['adc.hex', 'all_input.hex', 'all_expected.hex']}},
         indent=2) + '\n')
     manifest = {'windows': len(raw), 'builtin_windows': 96, 'npz_windows': len(x),
                 'npz_sha256': sha(args.npz), 'baseline_sha256': sha(baseline_path),
                 'adc_scale': 64, 'cnn_input_gain': GAINS.tolist(),
                 'cnn_input_gain_ppm': GAIN_PPM.tolist(),
-                'native_score_scale': 1024, 'quantization_codes_checked': 4 * 4096,
+                'native_score_scale': NATIVE_SCORE.SCALE, 'quantization_codes_checked': 4 * 4096,
                 'compile_command': command, 'harness_sha256': sha(harness),
                 'firmware': {str(p.relative_to(firmware)):sha(p) for p in sorted(firmware.rglob('*')) if p.is_file()},
                 'files': {n:sha(output/n) for n in ['adc.hex','all_input.hex','all_expected.hex','adc_conversion.txt','gated/adc.hex','gated/all_expected.hex','filter/adc.hex','filter/all_expected.hex']}}

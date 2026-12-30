@@ -36,7 +36,7 @@ begin
     ready <= '1' when ack_delay = 4 and acknowledged = '0' else '0';
     idle <= '1' when input_count = 0 else '0';
     done <= output_valid;
-    output_data <= x"001FFE00"; -- native -1, upper eleven bits zero
+    output_data <= x"00000FF0"; -- native -1, upper bits zero
 
     process(clk)
     begin

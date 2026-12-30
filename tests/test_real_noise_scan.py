@@ -83,7 +83,7 @@ class RealNoiseScanTest(unittest.TestCase):
             case = root / "case"
             case.mkdir()
             (case / "scores_annotated.csv").write_text(
-                "sample_id,hex_out,float_out\n0,0x00000300,1.500000\n1,0x001fff80,-0.250000\n")
+                "sample_id,hex_out,float_out\n0,0x00000018,1.500000\n1,0x00000ffc,-0.250000\n")
             scan.write_threshold_scan(root, [case], 24)
             with (root / "threshold_scan.csv").open() as stream:
                 rows = list(csv.DictReader(stream))

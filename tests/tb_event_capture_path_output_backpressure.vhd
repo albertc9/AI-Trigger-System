@@ -120,7 +120,7 @@ begin
         for trig in 1 to 2 loop
             wait until rising_edge(clk_cnn);
             score_valid     <= '1';
-            score_data      <= std_logic_vector(to_signed(2048 + trig, 32));
+            score_data      <= std_logic_vector(to_signed(64 + trig, 32));
             score_chunk_id  <= to_unsigned(trig, CHUNK_ID_WIDTH);
             score_timestamp <= to_unsigned(100 + trig, TIMESTAMP_WIDTH);
             wait until rising_edge(clk_cnn);
@@ -152,7 +152,7 @@ begin
                 assert event_timestamp = to_unsigned(100 + expected_chunk, TIMESTAMP_WIDTH)
                     report "buffered event timestamp mismatch"
                     severity failure;
-                assert event_score = std_logic_vector(to_signed(2048 + expected_chunk, 32))
+                assert event_score = std_logic_vector(to_signed(64 + expected_chunk, 32))
                     report "buffered event score mismatch"
                     severity failure;
                 assert event_data = expected_batch(expected_chunk, expected_batch_idx)
