@@ -16,6 +16,11 @@ import subprocess
 import sys
 from statistics import mean
 
+try:
+    from .native_score import THRESHOLD_STEP, native_code
+except ImportError:
+    from native_score import THRESHOLD_STEP, native_code
+
 
 SAMPLES_PER_CHUNK = 256
 DEFAULT_ADC_VFS_V = 0.8
@@ -457,11 +462,10 @@ def write_threshold_scan(out_root: Path, case_dirs: list[Path], max_raw: int = 8
                                                     "window_count", "triggered_windows", "observed_window_fraction"])
         writer.writeheader()
         for case_dir in case_dirs:
-            words = [int(row["hex_out"], 16) & 0x1FFFFF
-                     for row in read_csv_rows(case_dir / "scores_annotated.csv")]
-            scores = [word - 0x200000 if word & 0x100000 else word for word in words]
+            scores = [native_code(row["hex_out"])
+                      for row in read_csv_rows(case_dir / "scores_annotated.csv")]
             for threshold in range(max_raw + 1):
-                count = sum(score > threshold * 32 for score in scores)
+                count = sum(score > threshold * THRESHOLD_STEP for score in scores)
                 writer.writerow({"case_name": case_dir.name, "threshold_raw": threshold,
                                  "score_threshold": f"{threshold / 16:.6f}", "window_count": len(scores),
                                  "triggered_windows": count, "observed_window_fraction": f"{count / len(scores):.6f}"})

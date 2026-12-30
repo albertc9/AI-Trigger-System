@@ -1,0 +1,602 @@
+{
+  "targets": [
+    "vivado",
+    "simulation"
+  ],
+  "files": [
+    {
+      "package": "cnn-core",
+      "file": "cnn_core.v",
+      "sha256": "fd2baebd34f64b72f5d6856badfc075de4f10a3cafa5dffe4fc123ef240074ac",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s.v",
+      "sha256": "c5ba93b4e1154e3f73a04b1dd137d0a861273aa019bbb378cd46649ad67d6478",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_convert_input_array_ap_fixed_32u_array_ap_fixed_10_4_0_2_0_32u_32u_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s.v",
+      "sha256": "a46b0088a12a716db42d93dd1395a6de94b64a912a382e18763ed16623a7f397",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_latency_wrapper_ap_fixed_ap_fixed_12_8_0_0_0_config17_s.v",
+      "sha256": "04e8bc3074b5450831b03fad9933011cc649246431be729fdb5ce75f7cb4972c",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_latency_wrapper_ap_fixed_ap_fixed_12_8_0_0_0_config17_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix.v",
+      "sha256": "d2a9b0c96130ba423a03962909f8d17a51769ea4e6a499b81c7c527beef34009",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_0_ROM_Abkb.dat",
+      "sha256": "842dd376b9f92278b33e1f60c98214cd72a2c8d87c962295655c2dd77b7c8864",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_0_ROM_Abkb.dat"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_0_ROM_Abkb.v",
+      "sha256": "dba7304121775b45d5ae527e3d872d89c76f25fc6699fe9f5bf1de0a28ccf95b",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_0_ROM_Abkb.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_1_ROM_Acud.dat",
+      "sha256": "95f8fdb2ab46c6754d3b1db0afac71a99d45d3df955ff4c6d844ffbc8cc2d7e4",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_1_ROM_Acud.dat"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_1_ROM_Acud.v",
+      "sha256": "f52582c4cabaa68b9e67eb68b7da509dac341182f5a193eb0f1c502b9a0f6d0d",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_1_ROM_Acud.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_2_ROM_AdEe.dat",
+      "sha256": "dd2c6eb5acc57c6021e290b439cb0404bb688f12bd6c484cb1363ec4f437037e",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_2_ROM_AdEe.dat"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_2_ROM_AdEe.v",
+      "sha256": "653b493de5aa35e451fff3c0efe9cb7a9a72a694c2ba0696c9b7d5fba3bb1475",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_2_ROM_AdEe.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_3_ROM_AeOg.dat",
+      "sha256": "b74464b1329422c9bde6315a7a562056cd08ebac8a017fe9da1f10539c2648ca",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_3_ROM_AeOg.dat"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_3_ROM_AeOg.v",
+      "sha256": "752fa3a9763f0db7eeaed14b2a96cb4e4af9d5ecaa0c21dfaac911faf683b8ff",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_3_ROM_AeOg.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_4_ROM_AfYi.dat",
+      "sha256": "399e0dab89e99decc479d4a85aacd8216585fdb8ea0db24c1d19c099f31e5a91",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_4_ROM_AfYi.dat"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_4_ROM_AfYi.v",
+      "sha256": "8376f186c966bc705971a84bf4d828d22a72f63cc1f7fbeeab63c4b96ddbba1b",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_4_ROM_AfYi.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_5_ROM_Ag8j.dat",
+      "sha256": "d8af879e8e35eb4738185d5d6f7cb57a77eabcd7801fc4fa1a6e4fe6efcb7fc0",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_5_ROM_Ag8j.dat"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_5_ROM_Ag8j.v",
+      "sha256": "8aa8881019b8baf79e07b2c6dbb5304afd4022156c13ca2cac76fc985213089f",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_5_ROM_Ag8j.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_6_ROM_Ahbi.dat",
+      "sha256": "aed110452172f4468c12bd2028d29b8081d3a1838a8e6509b1874133e8813f14",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_6_ROM_Ahbi.dat"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_6_ROM_Ahbi.v",
+      "sha256": "ce62aa314e5d43c9a4b8dd61161df4bd5a9065544ce5abd031c66e0dc6fca638",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_6_ROM_Ahbi.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_7_ROM_Aibs.dat",
+      "sha256": "a3136931074e8956732c5639a227f1e09e7830c62e9c5a00d794028250f59d00",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_7_ROM_Aibs.dat"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_7_ROM_Aibs.v",
+      "sha256": "acc47049b8faac6358ab0ae1cd377a4add15229a32391717497e683b41175412",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_Pipeline_DenseMatrix_p_ZL16w14_ravel_matrix_7_ROM_Aibs.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s.v",
+      "sha256": "8e778d3f2bf015b8b1ced0fdd9b83c614c2885d9b5ed0b9a10f91ce205d3c4b5",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_form_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_dense_separate_sum_ap_uint_3_3u_4u_3u_8u_2u_s.v",
+      "sha256": "6b8c38dd95dbca3671f9df686cf03062404bab7c1932ea6b576a471712c1a86c",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_dense_separate_sum_ap_uint_3_3u_4u_3u_8u_2u_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_fifo_w256_d4_S.v",
+      "sha256": "0dfa78b2642ffcc7595f3584a6ed6d13e492bcf471d64a19be5db1bc1a7294e9",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_fifo_w256_d4_S.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_fifo_w320_d4_A.v",
+      "sha256": "43e58e0d948e4be0b9d3f8eede4d27d71cf279fc6885c01f27d640a0f272679c",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_fifo_w320_d4_A.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_fifo_w352_d4_A.v",
+      "sha256": "df6a534e7c28a5b0ca9077688b24fa68ca424eadf5f501d3aba0db7e01a5a293",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_fifo_w352_d4_A.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_fifo_w384_d4_A.v",
+      "sha256": "e595892f5b68f70b9a35caedcfc32ab1bdb1808ef2b8a44d3b61963e2342c062",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_fifo_w384_d4_A.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_fifo_w432_d4_A.v",
+      "sha256": "23dd570eb24fba31a3de750d8ad5ef587c281f6163e3dd969d1b1ed4b840548a",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_fifo_w432_d4_A.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_fifo_w480_d4_A.v",
+      "sha256": "a2dde849abe1c85653d7a61a2149e852c5c0bbf4297eec9b0dab60692c361afe",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_fifo_w480_d4_A.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s.v",
+      "sha256": "6035496a05a454866ee578ab00cc220ff8fccbde226509f2c2f934d83a990f83",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_flow_control_loop_pipe.v",
+      "sha256": "596c69e8d271e05f225495f7e9f0035dfebcc5eba6334f0281cadcc1144cd91b",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_flow_control_loop_pipe.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_flow_control_loop_pipe_sequential_init.v",
+      "sha256": "6e2ad6efc3694745d72562e4e2a8366323ff33df6212d32a03c0ff473979ddca",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_flow_control_loop_pipe_sequential_init.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_frp_pipeline_valid.v",
+      "sha256": "58330340a319f867be253111c9a54a549494422f21a44eebbbdc3d06ef7ed94e",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_frp_pipeline_valid.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_hls_deadlock_detection_unit.v",
+      "sha256": "02e16596a1b339b0b43178094f49d0b02251498cbe5e55f318ca0df00d643871",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_hls_deadlock_detection_unit.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_hls_deadlock_detector.vh",
+      "sha256": "6176c0f36a727a3a4b8f3159e4410ae77fdfcc6fb2a8996628253baf2c0d20f6",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_hls_deadlock_detector.vh"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_hls_deadlock_idx0_monitor.v",
+      "sha256": "1786bc2ef56d9044ded72cb2432294c14af06da03e30fded6cbab24507153a68",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_hls_deadlock_idx0_monitor.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_hls_deadlock_kernel_monitor_top.vh",
+      "sha256": "173fe43460355b594ad600a518cf2556e3e396b7a66755dbb39a75e48ec75bcb",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_hls_deadlock_kernel_monitor_top.vh"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_hls_deadlock_report_unit.vh",
+      "sha256": "7829e6ccd8227852ffbfdee0c1fd889c413edd7649fef144b65faf11ed211dd1",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_hls_deadlock_report_unit.vh"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s.v",
+      "sha256": "85b5d84e62f4837f3fa30ab2e24e3ff302bb181b7c9e31697fdf4e0a9b3b6ea3",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mac_muladd_27s_3ns_30ns_31_1_0.v",
+      "sha256": "09b81de046ced3c6e9b852424286eccc10c86e70fe8335935cf4fcccc4292dd9",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mac_muladd_27s_3ns_30ns_31_1_0.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mac_muladd_27s_3ns_31s_31_1_0.v",
+      "sha256": "a404d92c7389614f5a2f4ab4b8d668032ef46d0598846cb20a2ad7287f79e8a2",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mac_muladd_27s_3ns_31s_31_1_0.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mul_11s_5s_16_1_1.v",
+      "sha256": "ad710182055e567247d41fdcc1b06e357d6f4205f599a25da7359dad191f2de4",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mul_11s_5s_16_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mul_11s_6s_17_1_1.v",
+      "sha256": "8b6a8eddedd1459887f798ffee2ad16e0c0a9de3e87a2ef2db740937f5358586",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mul_11s_6s_17_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mul_11s_7ns_18_1_1.v",
+      "sha256": "c60bc195f1085d05fc77a8e03503f2ecbfb55072ca22c09b5c33e69f95caaac1",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mul_11s_7ns_18_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mul_11s_7s_17_1_1.v",
+      "sha256": "84edb18e7a6c869ea634e05a1df798bd925156d3228254bedf92ab64de343e11",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mul_11s_7s_17_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mul_11s_7s_18_1_1.v",
+      "sha256": "08b731bb88031bff029eff68c5bb81f7fc5e7e0246c2082e81b60e864775f09a",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mul_11s_7s_18_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mul_11s_8ns_18_1_1.v",
+      "sha256": "0985ac190a9e8bab07293b69eb086a58e6769e13815bcf6251ed15551080c6ed",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mul_11s_8ns_18_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_mul_11s_8ns_19_1_1.v",
+      "sha256": "5573213a266648bd4e5dfaaccbd0132088739a17791986b57508a7bfdbb46806",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_mul_11s_8ns_19_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_phara_pool_aligned_hybrid_p8_scheduled_cl.v",
+      "sha256": "a6b0600e15aacae6aeb1ced983ac528ae9c26143fdfcac2345ef651847f4186e",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_phara_pool_aligned_hybrid_p8_scheduled_cl.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_regslice_both.v",
+      "sha256": "7a3224dbeb831791f952f1c4a566fa57e3e0bfaf394d110a4eb381249c32c30a",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_regslice_both.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s.v",
+      "sha256": "d73d0dbbb4460181a82b81696345415d7b0c85873daf64a819cdea57113a80ec",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s.v",
+      "sha256": "be93d553ba213ff9a3193f76f407537f13cd89749998ed1b9ff6c24427e94f9e",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_s.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_sparsemux_9_2_10_1_1.v",
+      "sha256": "67e73b76482cb7796d8f6ec5416b09dcdd44d06c4a422f4eb743ee80779bb5ad",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_sparsemux_9_2_10_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_sparsemux_9_2_15_1_1.v",
+      "sha256": "31624d244e3f147a454f5b52ef96e16ec81308b683cf40f5a9e8b853d2a65f85",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_sparsemux_9_2_15_1_1.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0.v",
+      "sha256": "9096df29deb79bc5fd338dd82ca38285987e6e9f42f87ddaa8a0062dc5ed6853",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_start_for_dense_array_ap_fixed_32u_array_ap_fixed_12_8_0_0_0_1u_config17_U0.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC.v",
+      "sha256": "9d26cfdd36c5115f6258e8c52b9cec59a8805dbedad8a10143cb916db81ded53",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_start_for_dense_matrix_short_stream_array_array_config14_w14_ravel_matrix_forjbC.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0.v",
+      "sha256": "8874a2c285b8e2065b9b4823f83715c49cc43c05308f259c551f4f5ef797cded",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_start_for_finished_pool_array_ap_fixed_4_1_0_2_0_64u_config11_4u_U0.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0.v",
+      "sha256": "faf5cab7d28f1d44e36f3ac302a8d532a7620043626c30c5eeee815f2417d2e1",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_start_for_interleaved_conv_array_array_config7_4u_ravel_matrix_conv2d_1_2u_U0.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0.v",
+      "sha256": "f5fd33dc52fb787ff423b3f162961273a001e1b381fe36cad71b61cc68f0a48d",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_start_for_phara_pool_aligned_hybrid_p8_scheduled_cl_U0.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM.v",
+      "sha256": "dab2cafcea4f2cff31310ab4a8d6c5d84fd6d6317714d6f1f08a04ac3d24f9a2",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_start_for_relu_array_ap_fixed_32u_array_ap_fixed_11_6_0_2_0_32u_relu_config15kbM.v"
+    },
+    {
+      "package": "cnn-core",
+      "file": "cnn_core_start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0.v",
+      "sha256": "dc8b1b0249a617f1eba0eecf3fa5148750eff0a5f45f240e9350843dac1709a7",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Generator/cnn_core/cnn_core_prj/solution1/impl/verilog/cnn_core_start_for_shared_conv_array_array_config19_4u_ravel_matrix_conv2d_2_2u_U0.v"
+    },
+    {
+      "package": "cnn-core-wrapper",
+      "file": "cnn_core_wrapper_top.v",
+      "sha256": "0437fc04a81c14acbca57f9d7e4bca50f6e97358b1d6643aa81a625dd2a63982",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/CNN-Core-Wrapper/hw/rtl/cnn_core_wrapper_top.v"
+    },
+    {
+      "package": "hilo-trigger",
+      "file": "PRE_TRIGGER_PKG.vhd",
+      "sha256": "22f377eb765a7374a218d2d704a94f3e1910a0d0cd9afc31f42b5af7211d622a",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/Hi-Lo-Trigger/hw/rtl/PRE_TRIGGER_PKG.vhd"
+    },
+    {
+      "package": "hilo-trigger",
+      "file": "Mult_to_bin.vhd",
+      "sha256": "b423fa7c3bdcd9290e1cc0598af6ab1f508a1e9693784ee524816b3791059c97",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/Hi-Lo-Trigger/hw/rtl/Mult_to_bin.vhd"
+    },
+    {
+      "package": "hilo-trigger",
+      "file": "Pre_trigger_1ch.vhd",
+      "sha256": "4f1dd9a5d35ea5cad6ab4f38684f3d95832b351533cf0f6e36bca3840fbf7066",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/Hi-Lo-Trigger/hw/rtl/Pre_trigger_1ch.vhd"
+    },
+    {
+      "package": "hilo-trigger",
+      "file": "Pre_trigger.vhd",
+      "sha256": "58799e5646af914a336a99132d94c755cf9a7dc056979f1578c25d4b82157640",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/Hi-Lo-Trigger/hw/rtl/Pre_trigger.vhd"
+    },
+    {
+      "package": "hilo-trigger",
+      "file": "tb_pre_trigger_1ch.vhd",
+      "sha256": "7aa67a0d6eb70b549affa50479799cdbd289b971e99a41fcedc7dd8a41be5621",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/Hi-Lo-Trigger/hw/sim/tb_pre_trigger_1ch.vhd"
+    },
+    {
+      "package": "hilo-trigger",
+      "file": "tb_pre_trigger.vhd",
+      "sha256": "c786d13d9af191cb576604e94a3b533a806a7e8c467525e20f8c8b77e291e9c1",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/Hi-Lo-Trigger/hw/sim/tb_pre_trigger.vhd"
+    },
+    {
+      "package": "hilo-trigger",
+      "file": "tb_pre_trigger_cosim.vhd",
+      "sha256": "75810110b73ea0b1b1bacbca50e5c53a50d89cb4168e49b26a2c26eed109931b",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/Hi-Lo-Trigger/hw/sim/tb_pre_trigger_cosim.vhd"
+    },
+    {
+      "package": "hilo-trigger",
+      "file": "tb_hilo_trigger.vhd",
+      "sha256": "8ec2fcb330de6f4ce7ce93334f84dcc3d172bcf10fbb395c1ae096b2b5aff7c1",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/deps/Hi-Lo-Trigger/hw/sim/tb_hilo_trigger.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "CNN_INPUT_GAIN_PKG.vhd",
+      "sha256": "9a65f6fb02ccc32343e7cf0d9923a68946f425f7bd22fcc18f789a0aa8297c8e",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/CNN_INPUT_GAIN_PKG.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "CNN_INPUT_CALIBRATION_PKG.vhd",
+      "sha256": "359f570b80dbce77e1333de501b35cced0ccf536b7c8a166804fcc4f724c5fcf",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/CNN_INPUT_CALIBRATION_PKG.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "AI_TRIGGER_PKG.vhd",
+      "sha256": "602adabbc134377b549d5e47460409d2552d851d699067f83499d02ab0ab39d1",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/AI_TRIGGER_PKG.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "RESET_SYNC.vhd",
+      "sha256": "daddcd47a1c518399342011f136d6a7ca8098bdeb426f488ec82c5208929abdc",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/RESET_SYNC.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "TRIGGER_FILTER.vhd",
+      "sha256": "d42a2cdaecf2d1ce1f1462f04fb3836b4d6f02a658ce22efe32331495f0e7b62",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/TRIGGER_FILTER.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "TRIGGER_MODE_CTRL.vhd",
+      "sha256": "f41e67c64b1c16bd61d119538a87a9f021c13240eb0972d09a45adf1b6d4e2a1",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/TRIGGER_MODE_CTRL.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "HOUSEKEEPING_TRIGGER_CTRL.vhd",
+      "sha256": "3baf70b3157e68934ab7e47877b352afb2c85784119e7008b9aaf2f937b06116",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/HOUSEKEEPING_TRIGGER_CTRL.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "HILO_INPUT_ADAPTER.vhd",
+      "sha256": "fed769c3e5beb831cc3641cbb5994a252788cb2f366c721ee319620857d87e86",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/HILO_INPUT_ADAPTER.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "HILO_TRIGGER_CTRL.vhd",
+      "sha256": "9ba553faafe82c980f8fc24db4b4195b77416047dd49bcd3c50faced99c553ad",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/HILO_TRIGGER_CTRL.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "GATED_CNN_READER.vhd",
+      "sha256": "4e944f8d937cf3365cdf805b6349cc4214b523d092ec54be2ec2ef36446fe45c",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/GATED_CNN_READER.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "TRIGGER_DECISION.vhd",
+      "sha256": "d63996660834f55181c4caa85bbc703f05e811b5188594ef28b2abfc9fe0c24c",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/TRIGGER_DECISION.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "ADC_INPUT_CDC_FIFO.vhd",
+      "sha256": "f23fa06a993ac1f47a96b5c0be3e7151ea33ec9aab9d537b19be8aa179e5bb77",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/ADC_INPUT_CDC_FIFO.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "CHUNK_ID_CDC_FIFO.vhd",
+      "sha256": "b2c1e91e978c880dd2d6643118db256c84e27496689caba7b545be092e8ee29e",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/CHUNK_ID_CDC_FIFO.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "TRIGGER_CDC_FIFO.vhd",
+      "sha256": "6d0e83a17c150da247b40100b4a88888fb1185c9ac158156db0cc3d9ac6e625a",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/TRIGGER_CDC_FIFO.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "WAVEFORM_RING_BUFFER.vhd",
+      "sha256": "3659412ae0c70e6b1438505e57a177065bf7744015f96d42869458b18cf7938c",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/WAVEFORM_RING_BUFFER.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "RING_READ_ARBITER.vhd",
+      "sha256": "859567be29e5277d04677a3ccb0865e3f9864aaec33a15a47e9875c8173bf516",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/RING_READ_ARBITER.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "EVENT_RECORDER.vhd",
+      "sha256": "c7fba6560caae3adfa1ee7e90a882517f2e7d1736f1abbaec3fdb66dcece7a96",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/EVENT_RECORDER.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "EVENT_CAPTURE_CTRL.vhd",
+      "sha256": "e5aa39d4aa323ddc8dcf3398079bdd5f784124b9e38137dc239143d41680216b",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/EVENT_CAPTURE_CTRL.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "EVENT_OUTPUT_FIFO.vhd",
+      "sha256": "dd93716cff89e91958a52832afd692490d5cd3549610f3dc0cc275d8d5d154f8",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/EVENT_OUTPUT_FIFO.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "EVENT_CAPTURE_PATH.vhd",
+      "sha256": "2f33aab5c970ab00fb715a3e6e42e6084ae354afd0b83351ad5910de70a6577f",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/EVENT_CAPTURE_PATH.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "EVENT_RATE_MONITOR.vhd",
+      "sha256": "6fd4c49d72bbf3e3011af1aeb88581c5bb239e97fc7074376a85756261e56efe",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/EVENT_RATE_MONITOR.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "MULTIMODE_EVENT_PATH.vhd",
+      "sha256": "759cfdf5d1c0d3bb32a27e371154a66c478b94e054bda4509af54d84b75e8ceb",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/MULTIMODE_EVENT_PATH.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "ADC_CHUNK_DISTRIBUTOR.vhd",
+      "sha256": "dbab560bdc880ff6f92d04a95c4b8f241294ae6e3532dc1af5f4632d8d649712",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/ADC_CHUNK_DISTRIBUTOR.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "CNN_CORE_LANE.vhd",
+      "sha256": "c6cf5ee381a7b5b0bf2399b1431fac62a684da0369dbd64db87ac615cb8e7219",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/CNN_CORE_LANE.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "CNN_RESULT_ARBITER.vhd",
+      "sha256": "fdf2fe8038caa9c9e2b1462caa1cbef491ec2eea635d7109e58bbf06084fa3b5",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/CNN_RESULT_ARBITER.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "AI_TRIGGER_CORE.vhd",
+      "sha256": "01e91059290185a518f06bb13c50b680bf544b2b8c8feae504058e83cc268c9b",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/AI_TRIGGER_CORE.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "AI_TRIGGER_TOP.vhd",
+      "sha256": "321ab7a95fd121b074f7bef671ccdf7d8af7ee78674462db7fae5c8939af70b9",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/rtl/AI_TRIGGER_TOP.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "AI_TRIGGER_TOP_TB_WRAP.vhd",
+      "sha256": "692790ab78eff8109dbef08983bd24cf419477f50796716e48bd4c7eb38a786f",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/sim/AI_TRIGGER_TOP_TB_WRAP.vhd"
+    },
+    {
+      "package": "ai-trigger-system",
+      "file": "tb_ai_trigger_top.sv",
+      "sha256": "2ca5edb4ecf97547bca9cda97cfe34e0d8e9588830924f033f22e743b6dd3923",
+      "resolved_path": "/home/work1/Works/ait-v44-20261230/src/HDL/sim/tb_ai_trigger_top.sv"
+    }
+  ]
+}

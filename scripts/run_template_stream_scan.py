@@ -15,13 +15,10 @@ import sys
 
 try:
     from . import run_real_noise_scan as scope
+    from .native_score import SCALE, THRESHOLD_STEP, native_code
 except ImportError:
     import run_real_noise_scan as scope
-
-
-def native_code(word: str) -> int:
-    value = int(word, 16) & 0x1FFFFF
-    return value - 0x200000 if value & 0x100000 else value
+    from native_score import SCALE, THRESHOLD_STEP, native_code
 
 
 class NativeReference:
@@ -113,24 +110,24 @@ def analyze_stream(case_dir: Path, *, mode: int, threshold_raw: int) -> dict:
                            for i, raw in enumerate(codes[start + beat * 4:start + beat * 4 + 4]))
             if int(row["event_data_hex"], 16) != expected:
                 raise SystemExit(f"raw waveform mismatch event={event_index} beat={beat}: {case_dir}")
-        if mode in (2, 4) and native_code(first["event_score_hex"]) <= threshold_raw * 32:
+        if mode in (2, 4) and native_code(first["event_score_hex"]) <= threshold_raw * THRESHOLD_STEP:
             raise SystemExit(f"nonqualifying score produced an event: {case_dir}")
         if mode == 3 and native_code(first["event_score_hex"]) != 0:
             raise SystemExit(f"Hi-Lo-only event has a CNN score: {case_dir}")
         events.append({"event_index": event_index, "stream_start_index": start,
                        "source_start_index": start + source_origin,
                        "score_code": native_code(first["event_score_hex"]),
-                       "score": native_code(first["event_score_hex"]) / 512})
+                       "score": native_code(first["event_score_hex"]) / SCALE})
     actual = Counter((int(row["sample_id"]), native_code(row["hex_out"])) for row in scores)
     expected = Counter((event["stream_start_index"] // 256, event["score_code"]) for event in events)
-    qualifying = Counter({key: count for key, count in actual.items() if key[1] > threshold_raw * 32})
+    qualifying = Counter({key: count for key, count in actual.items() if key[1] > threshold_raw * THRESHOLD_STEP})
     if mode in (2, 4) and qualifying != expected:
         raise SystemExit(f"qualifying CNN scores and complete events differ: {case_dir}")
     if mode == 3 and scores:
         raise SystemExit(f"Hi-Lo-only mode performed CNN work: {case_dir}")
     result = {"mode": mode, "threshold_raw": threshold_raw, "cnn_evaluations": len(scores),
               "raw_events_checked": len(events), "events": events, "health": health,
-              "score_max": max((native_code(row["hex_out"]) / 512 for row in scores), default=None)}
+              "score_max": max((native_code(row["hex_out"]) / SCALE for row in scores), default=None)}
     (case_dir / "stream_summary.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
 
@@ -247,7 +244,7 @@ def check_native_reference(case_dir: Path, result: dict, reference: NativeRefere
     rejected = []
     if result["mode"] == 4:
         for row in rows:
-            if native_code(row["hex_out"]) > result["threshold_raw"] * 32:
+            if native_code(row["hex_out"]) > result["threshold_raw"] * THRESHOLD_STEP:
                 continue
             starts = [int(row["sample_id"]) * 256 + offset * 4 for offset in range(64)]
             starts = [start for start in starts if 0 <= start and start + 256 <= len(codes)]

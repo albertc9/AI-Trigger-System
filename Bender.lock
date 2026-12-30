@@ -1,20 +1,20 @@
 packages:
   cnn-core:
-    revision: null
-    version: null
+    revision: 5c81c65c03bcceccf2d5f19ddf872bab27c9cdb8
+    version: 5.0.0
     source:
-      Path: /Users/albert/Library/Mobile Documents/com~apple~CloudDocs/Works/UC_Irvine_Group/CNN-Core-Generator
+      Git: git@github.com:NuDAQ/CNN-Core-Generator.git
     dependencies: []
   cnn-core-wrapper:
-    revision: null
-    version: null
+    revision: b9cf41f982c24cbd0105b509db17cd91bf0f6343
+    version: 7.0.0
     source:
-      Path: /Users/albert/Library/Mobile Documents/com~apple~CloudDocs/Works/UC_Irvine_Group/CNN-Core-Wrapper
+      Git: git@github.com:albertc9/CNN-Core-Wrapper.git
     dependencies:
     - cnn-core
   hilo-trigger:
     revision: 047d14a25ca0df95d2219eded90e0b449574ae15
     version: 3.0.0
     source:
-      Git: git@github.com:NuDAQ/Hi-Lo-Trigger.git
+      Git: git@github.com:albertc9/Hi-Lo-Trigger.git
     dependencies: []

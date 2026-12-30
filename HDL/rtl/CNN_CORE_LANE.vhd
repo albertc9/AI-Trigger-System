@@ -361,7 +361,7 @@ begin
                     if dbg_cnn_events < DEBUG_EVENTS then
                         report "LANE" & integer'image(LANE_ID) &
                                " CNN output_valid score_raw=" &
-                               integer'image(to_integer(signed(cnn_out_data(20 downto 0)))) &
+                               integer'image(to_integer(signed(cnn_out_data(CNN_SCORE_WIDTH - 1 downto 0)))) &
                                " started=" &
                                integer'image(to_integer(started_count_cnn));
                         dbg_cnn_events <= dbg_cnn_events + 1;

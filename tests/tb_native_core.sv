@@ -4,7 +4,7 @@ module tb_native_core;
     always #2.5 clk=~clk;
     reg [511:0] data=0;
     wire ready, out_valid, done, ap_ready, idle;
-    wire [31:0] score;
+    wire [15:0] score;
     reg [511:0] words [0:35071];
     reg [31:0] expected [0:1095];
     integer windows=1096, received=0;
@@ -13,11 +13,11 @@ module tb_native_core;
     cnn_core dut(.ap_clk(clk), .ap_rst_n(rst_n), .ap_start(start),
         .ap_done(done), .ap_ready(ap_ready), .ap_idle(idle),
         .waveform_TDATA(data), .waveform_TVALID(valid), .waveform_TREADY(ready),
-        .layer12_out_TDATA(score), .layer12_out_TVALID(out_valid), .layer12_out_TREADY(1'b1));
+        .layer17_out_TDATA(score), .layer17_out_TVALID(out_valid), .layer17_out_TREADY(1'b1));
     always @(posedge clk) if(rst_n) begin
         if(start && ap_ready) start_accepted=1;
         if(out_valid) begin
-            if(received>=windows || score!==expected[received])
+            if(received>=windows || {16'b0,score}!==expected[received])
                 $fatal(1,"native score window=%0d got=%h expected=%h", received, score, expected[received]);
             received++;
         end

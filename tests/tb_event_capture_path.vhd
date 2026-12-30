@@ -122,7 +122,7 @@ begin
         for trig in 1 to N_TEST_TRIGGERS loop
             wait until rising_edge(clk_cnn);
             score_valid    <= '1';
-            score_data     <= std_logic_vector(to_signed(2048 + trig, 32));
+            score_data     <= std_logic_vector(to_signed(64 + trig, 32));
             score_chunk_id <= to_unsigned(trig, CHUNK_ID_WIDTH);
             score_timestamp <= to_unsigned(trig, TIMESTAMP_WIDTH);
             wait until rising_edge(clk_cnn);
@@ -140,7 +140,7 @@ begin
                 wait_cycles := 0;
                 chunk_expected := to_integer(event_chunk_id);
                 batch_expected := seen mod N_BATCHES;
-                assert event_score = std_logic_vector(to_signed(2048 + to_integer(event_chunk_id), 32))
+                assert event_score = std_logic_vector(to_signed(64 + to_integer(event_chunk_id), 32))
                     report "event path score mismatch"
                     severity failure;
                 assert event_timestamp = to_unsigned(to_integer(event_chunk_id), TIMESTAMP_WIDTH)

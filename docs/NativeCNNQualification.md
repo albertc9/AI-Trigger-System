@@ -98,7 +98,7 @@ Use a Linux environment with NumPy, `g++`, GMP development files, Bender, and Vi
 bender checkout
 python3 scripts/build_native_reference.py \
   --core-root "$(bender path cnn-core)" \
-  --npz /path/to/verification_data_2cv_k5s3_f12_es0.npz \
+  --npz "$(bender path cnn-core)/models/k7s2_depthwise_dense32_narrow/verification_data_01_k7s2_depthwise_dense32_narrow.npz" \
   --hls-include /tools/Xilinx/Vitis_HLS/2023.2/include \
   --output build/native_reference
 

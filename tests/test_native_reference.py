@@ -43,14 +43,14 @@ class NativeReferenceInputTest(unittest.TestCase):
         REFERENCE.check_float32_quantization()
 
     @unittest.skipUnless(os.environ.get('AI_NATIVE_REFERENCE'),
-                         'Set AI_NATIVE_REFERENCE to a generated amphp reference bundle')
-    def test_amphp_calibrated_first_fixture_uses_the_reported_native_unit(self):
+                         'Set AI_NATIVE_REFERENCE to a generated reference bundle of the pinned model')
+    def test_calibrated_first_fixture_uses_the_reported_native_unit(self):
         reference = Path(os.environ['AI_NATIVE_REFERENCE'])
         metadata = json.loads((reference / 'reference.json').read_text())
         word = int((reference / 'all_expected.hex').read_text().splitlines()[0], 16)
-        code = word - 0x200000 if word & 0x100000 else word
-        # Independent HLS first-fixture result with the HPF-fitted gains: 0x001ff787.
-        self.assertEqual(code / metadata['native_score_scale'], -2.1181640625)
+        code = word - 0x1000 if word & 0x800 else word
+        # HLS score of the all-zero first fixture: 0x0fef = -17/16.
+        self.assertEqual(code / metadata['native_score_scale'], -1.0625)
 
 
 if __name__ == '__main__':

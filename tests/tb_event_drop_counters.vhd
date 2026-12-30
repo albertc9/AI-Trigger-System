@@ -70,7 +70,7 @@ begin
 
         for i in 0 to TRIGGER_FIFO_DEPTH + 8 loop
             score_valid    <= '1';
-            score_data     <= std_logic_vector(to_signed(2048 + i, 32));
+            score_data     <= std_logic_vector(to_signed(64 + i, 32));
             score_chunk_id <= to_unsigned(i + 1, CHUNK_ID_WIDTH);
             score_timestamp <= to_unsigned(i + 1, TIMESTAMP_WIDTH);
             wait until rising_edge(clk_cnn);

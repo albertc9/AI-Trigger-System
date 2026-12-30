@@ -31,7 +31,7 @@ class NsfJul27SimulationTest(unittest.TestCase):
                 'sample_id,hex_out,float_out,label,prediction,correct,'
                 'latency_cycles_cnn,latency_us,input_first_fire_time_ns,'
                 'input_last_fire_time_ns,cnn_result_time_ns\n'
-                '0,0x00000300,1.500000,0,0,1,204,1.020,100,352,1120\n')
+                '0,0x00000018,1.500000,0,0,1,204,1.020,100,352,1120\n')
             self.write_event_csv(output/'events.csv')
             header = (output/'events.csv').read_text().splitlines()[0]
             (output/'events.csv').write_text(header+'\n')
@@ -53,8 +53,8 @@ class NsfJul27SimulationTest(unittest.TestCase):
                     "sample_id,hex_out,float_out,label,prediction,correct,"
                     "latency_cycles_cnn,latency_us,input_first_fire_time_ns,"
                     "input_last_fire_time_ns,cnn_result_time_ns",
-                    "0,0x00001800,3.000000,1,1,1,204,1.020,100,352,1120",
-                    "1,0x003ff000,-2.000000,0,0,1,203,1.015,356,608,1380",
+                    "0,0x00000030,3.000000,1,1,1,204,1.020,100,352,1120",
+                    "1,0x00000fe0,-2.000000,0,0,1,203,1.015,356,608,1380",
                     "",
                 ]
             ),
@@ -76,7 +76,7 @@ class NsfJul27SimulationTest(unittest.TestCase):
         for batch_index in range(64):
             event_data = first_batch if batch_index == 0 else zero_batch
             lines.append(
-                f"0,0,0,0x00001800,{batch_index},{int(batch_index == 63)},"
+                f"0,0,0,0x00000030,{batch_index},{int(batch_index == 63)},"
                 f"0x{event_data},{2000 + batch_index * beat_period_ns},1,1,1"
             )
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -287,7 +287,7 @@ class NsfJul27SimulationTest(unittest.TestCase):
         for chunk_id, label in enumerate(labels.astype(int)):
             triggered = chunk_id in (0, 5, 6)
             score_lines.append(
-                f"{chunk_id},{'0x00000800' if triggered else '0x003ff800'},"
+                f"{chunk_id},{'0x00000010' if triggered else '0x00000ff0'},"
                 f"{'1.000000' if triggered else '-1.000000'},{label},"
                 f"{int(triggered)},1,204,1.020,"
                 f"{100 + chunk_id * 256},{352 + chunk_id * 256},"
@@ -305,7 +305,7 @@ class NsfJul27SimulationTest(unittest.TestCase):
             event_start_ns = event_starts_ns[chunk_id]
             for batch_index in range(64):
                 event_lines.append(
-                    f"{event_index},{chunk_id},{chunk_id},0x00000800,"
+                    f"{event_index},{chunk_id},{chunk_id},0x00000010,"
                     f"{batch_index},{int(batch_index == 63)},0x{'0' * 96},"
                     f"{event_start_ns + batch_index * 4},1,1,1"
                 )

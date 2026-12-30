@@ -126,11 +126,11 @@ compile-time constants, not an online configuration port. See the block-level
 | `COINC_WINDOW[7:0]` | Cross-channel coincidence window, 0–255 accepted samples |
 | `BIN_THR[3:0]` | Required channel multiplicity, valid range 1-4 |
 
-CNN scores retain native `ap_fixed<21,11>`; the external threshold format is
+CNN scores retain native `ap_fixed<12,8>`; the external threshold format is
 independent of the IP:
 
 ```text
-score_float = signed(score[20:0]) / 1024
+score_float = signed(score[11:0]) / 16
 threshold_float = signed(CNN_THRESH[31:0]) / 16
 CNN_THRESH_raw = threshold_float * 16
 ```
@@ -210,9 +210,9 @@ Main integration files:
 
 ## Dependencies
 
-Bender pins the native wrapper at `a82a717403c8346d027f62b017295d8ea6fa3344`
-and CNN Core at `eca9b12f9f49f4b7324ed9ed241a44086ca9c842`, with Hi-Lo Trigger
-v3.0.0 (`047d14a25ca0df95d2219eded90e0b449574ae15`). Each of the two lanes sends 32 native 512-bit beats per window; the
+`Bender.yml` requires CNN-Core-Wrapper 7.x, which pulls in CNN-Core-Generator
+5.x, and Hi-Lo Trigger v3.0.0 (`047d14a25ca0df95d2219eded90e0b449574ae15`).
+`Bender.lock` pins the exact revisions. Each of the two lanes sends 32 native 512-bit beats per window; the
 wrapper passes native control and scores through unchanged. The system owns
 ADC conversion, FIFO width conversion, work metadata, and scheduling.
 
@@ -231,6 +231,13 @@ A normal checkout resolves the exact Git pins without local overrides. If using
 can change compiled code independently of the published pins.
 
 ## Native CNN validation
+
+The current CNN is the depthwise Dense-32 model of CNN-Core-Generator 5.0.0. All
+eleven real-XPM system cases pass, and routed OOC meets timing at 250/200 MHz (WNS
++0.245 ns) and at the gateware clocks of 260/195 MHz (WNS +0.165 ns). See the
+[Dense-32 qualification](docs/qualification/dense32_cnn_20261230/README.md) for the
+evidence and its limits. The model's 1 Hz noise threshold is 8.9375
+(`CNN_THRESH = 0x8F`); threshold values of earlier models do not carry over.
 
 Normalized fixtures are encoded as `round(X*64/gain[ch])` with the per-channel
 gains and run with the Trigger Filter bypassed, because they already include the

@@ -13,6 +13,11 @@ from pathlib import Path
 
 import numpy as np
 
+try:
+    from .native_score import SCALE, native_code
+except ImportError:
+    from native_score import SCALE, native_code
+
 
 N_TRIGGER_CHANNELS = 4
 SAMPLES_PER_CHUNK = 256
@@ -312,8 +317,7 @@ def build_report(
         )
 
         score_raw_container = int(score["hex_out"], 0)
-        score_raw21 = signed_bits(score_raw_container & ((1 << 21) - 1), 21)
-        trigger_decision = int(score_raw21 / 512.0 > cnn_thresh_raw / 16.0)
+        trigger_decision = int(native_code(score_raw_container) / SCALE > cnn_thresh_raw / 16.0)
         if int(score["prediction"]) != trigger_decision:
             raise SystemExit(
                 f"threshold decision mismatch for local chunk {local_chunk_id}: "
